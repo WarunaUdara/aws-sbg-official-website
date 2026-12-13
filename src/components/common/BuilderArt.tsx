@@ -35,6 +35,37 @@ export function Glyph({
   );
 }
 
+// Two mirrored bands keep the moving tiles clear of the chapter name.
+export function GlyphWave() {
+  return (
+    <div aria-hidden="true" className="glyph-wave">
+      {[0, 1].map((row) => (
+        <div key={row}>
+          {Array.from({ length: 24 }, (_, i) => {
+            const step = row ? 23 - i : i;
+            return (
+              <span
+                key={i}
+                style={
+                  {
+                    "--start": step * 2.5 + "%",
+                    "--delay": step * 45 + "ms",
+                  } as React.CSSProperties
+                }
+              >
+                <Glyph
+                  index={(step * 5 + row * 2) % marks.length}
+                  className="w-full"
+                />
+              </span>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function BuilderCascade({ offset = 0 }: { offset?: number }) {
   return (
     <div aria-hidden="true" className="cascade grid grid-cols-5">
@@ -76,7 +107,7 @@ export function PageTitle({
         </div>
         <p className="mt-5 text-lg text-neutral-300 max-w-xl">{intro}</p>
       </div>
-      <div className="hidden sm:block shrink-0 w-1/4 max-w-56">
+      <div className="shrink-0 w-1/4 max-w-56 hidden min-[480px]:block">
         <BuilderCascade offset={index} />
       </div>
     </div>

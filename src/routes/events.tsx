@@ -19,7 +19,7 @@ function EventsPage() {
     <Container className="py-14 md:py-20">
       <PageTitle
         title="Workshops & events"
-        intro="Find dates, venues and registration details on Meetup."
+        intro="Find AWS workshops at the University of Sri Jayewardenepura. Check the venue and register on Meetup."
         index={1}
       />
       <div className="directory md:grid-cols-2">

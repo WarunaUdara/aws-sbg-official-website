@@ -1,3 +1,4 @@
+import { GlyphWave } from "@/components/common/BuilderArt";
 import { ChapterLogo } from "@/components/common/ChapterLogo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
@@ -37,15 +38,18 @@ function HomePage() {
       <section className="border-y border-rule py-16">
         <Container className="grid md:grid-cols-2 items-center gap-10">
           <div className="chapter-panel">
+            <GlyphWave />
             <ChapterLogo />
           </div>
           <div>
-            <h2 className="font-display text-4xl mb-5">Our group at USJ</h2>
+            <h2 className="font-display text-4xl mb-5">
+              What are AWS Builder Groups?
+            </h2>
             <p className="text-neutral-300 text-lg mb-6">
-              AWS Student Builder Group USJ is a student-led community at the
-              University of Sri Jayewardenepura in Sri Lanka. We run workshops
-              and build cloud projects together. All faculties are welcome, even
-              if you’ve never written code.
+              AWS Student Builder Groups are campus communities where students
+              learn cloud computing together. At the University of Sri
+              Jayewardenepura (USJ) in Sri Lanka, we run hands-on workshops and
+              build projects with AWS.
             </p>
             <div className="flex flex-wrap gap-6">
               <Link className="underline underline-offset-4" to="/team/">
@@ -55,13 +59,22 @@ function HomePage() {
                 className="underline underline-offset-4"
                 href="https://builder.aws.com/community/student-builder-groups"
               >
-                About the AWS program ↗
+                AWS Student Builder Groups ↗
               </a>
             </div>
           </div>
         </Container>
         <Container id="faq" className="mt-10">
           <details className="border-t border-rule pt-5">
+            <summary className="cursor-pointer text-lg">
+              Who can join AWS SBG USJ?
+            </summary>
+            <p className="mt-3 text-neutral-300">
+              Students from every faculty at USJ are welcome. You can join
+              without prior coding or cloud experience.
+            </p>
+          </details>
+          <details className="border-t border-rule mt-5 pt-5">
             <summary className="cursor-pointer text-lg">How do I join?</summary>
             <p className="mt-3 text-neutral-300">
               Follow our{" "}

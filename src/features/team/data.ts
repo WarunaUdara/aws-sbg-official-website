@@ -8,6 +8,7 @@ export const MOCK_TEAM: TeamMember[] = [
     faculty: 'Faculty of Engineering',
     avatarUrl: '/team/harishan.jpg',
     bio: 'Leads the group and works with partners to bring workshops to campus.',
+    certifications: ['AWS Certified AI Practitioner', 'AWS Certified Generative AI Developer – Professional'],
     linkedin: 'https://www.linkedin.com/in/harishan-ambihaipahan/',
     github: 'https://github.com/HarishanA21',
   },

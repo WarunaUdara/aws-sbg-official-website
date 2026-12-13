@@ -37,7 +37,11 @@ export function createSeoMeta(options: SeoOptions = {}) {
         ...group,
         "@type": "Organization",
         name: SITE_CONFIG.name,
-        alternateName: SITE_CONFIG.shortName,
+        alternateName: [
+          SITE_CONFIG.shortName,
+          "AWS Student Builder Group at University of Sri Jayewardenepura",
+        ],
+        areaServed: { "@type": "Country", name: "Sri Lanka" },
         url: home,
         email: SITE_CONFIG.links.email,
         sameAs: [
@@ -72,6 +76,14 @@ export function createSeoMeta(options: SeoOptions = {}) {
             "@type": "FAQPage",
             "@id": home + "#faq",
             mainEntity: [
+              {
+                "@type": "Question",
+                name: "Who can join AWS SBG USJ?",
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: "Students from every faculty at USJ are welcome. You can join without prior coding or cloud experience.",
+                },
+              },
               {
                 "@type": "Question",
                 name: "How do I join?",
