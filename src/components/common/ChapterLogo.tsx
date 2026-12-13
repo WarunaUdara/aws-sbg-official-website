@@ -8,7 +8,7 @@ export function ChapterLogo() {
       aria-label="AWS Student Builder Groups, University of Sri Jayewardenepura (USJ)"
     >
       <img
-        src="/icons/aws-2025.png"
+        src="/icons/aws-mark.webp"
         alt=""
         className="size-[1em] object-contain bg-white p-[.12em] shrink-0"
       />

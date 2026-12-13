@@ -18,23 +18,10 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
   const [isMuted, setIsMuted] = React.useState(true);
   const [isPaused, setIsPaused] = React.useState(true);
   const [started, setStarted] = React.useState(false);
-  const [loading, setLoading] = React.useState(false);
   const posterRef = React.useRef<HTMLImageElement>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const sectionRef = React.useRef<HTMLElement>(null);
   const wantsPlayback = React.useRef(false);
-
-  // A fast start needs no indicator. Never leave a spinner on a stalled connection.
-  React.useEffect(() => {
-    if (isPaused || started) return;
-    const show = window.setTimeout(() => setLoading(true), 300);
-    const hide = window.setTimeout(() => setLoading(false), 5500);
-    return () => {
-      clearTimeout(show);
-      clearTimeout(hide);
-      setLoading(false);
-    };
-  }, [isPaused, started]);
 
   function play(video: HTMLVideoElement) {
     wantsPlayback.current = true;
@@ -191,20 +178,20 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
       <img
         ref={posterRef}
         src="/hero/signal-poster.webp"
+        srcSet="/hero/mobile-poster.webp 640w, /hero/signal-poster.webp 1280w"
+        sizes="(max-width: 639px) 320px, 1280px"
         alt=""
         fetchPriority="high"
         className={`absolute inset-0 size-full object-cover pointer-events-none motion-safe:transition-opacity motion-safe:duration-300 ${started ? "opacity-0" : "opacity-85"}`}
       />
-      {loading && !started && !isPaused && (
-        <div
-          aria-hidden="true"
-          className="hero-loader absolute top-8 left-4 z-20 flex pointer-events-none sm:top-8 sm:left-8"
-        >
+      <div className="chapter-intro" aria-hidden="true">
+        <div className="flex">
           {[4, 3, 5, 1, 2].map((index) => (
-            <Glyph key={index} index={index} className="size-4 sm:size-8" />
+            <Glyph key={index} index={index} className="size-10 sm:size-14" />
           ))}
         </div>
-      )}
+        <span className="font-mono text-sm tracking-widest">AWS SBG USJ</span>
+      </div>
       {videoUrl ? (
         <video
           ref={videoRef}
@@ -224,11 +211,11 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
                 src={HERO_CONFIG.mobileVideoUrl}
                 type="video/mp4"
               />
-              <source src={HERO_CONFIG.videoUrl} type="video/webm" />
+              <source src={HERO_CONFIG.videoUrl} type="video/mp4" />
               <source
                 onError={playbackFailed}
                 src={HERO_CONFIG.videoFallbackUrl}
-                type="video/mp4"
+                type="video/webm"
               />
             </>
           )}
