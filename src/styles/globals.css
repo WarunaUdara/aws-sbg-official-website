@@ -535,3 +535,18 @@ footer .chapter-logo {
     }
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-loader svg {
+    animation: builder-step 1s ease-in-out 5;
+  }
+  .hero-loader svg:nth-child(2) { animation-delay: 80ms; }
+  .hero-loader svg:nth-child(3) { animation-delay: 160ms; }
+  .hero-loader svg:nth-child(4) { animation-delay: 240ms; }
+  .hero-loader svg:nth-child(5) { animation-delay: 320ms; }
+}
+
+@keyframes builder-step {
+  0%, 60%, 100% { transform: none; }
+  30% { transform: translateY(-6px) rotate(90deg); }
+}

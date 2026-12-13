@@ -2,6 +2,7 @@ import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import { Pause, Play, Volume2, VolumeX, Calendar } from "lucide-react";
 
+import { Glyph } from "@/components/common/BuilderArt";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { HERO_CONFIG, SITE_CONFIG } from "@/lib/constants";
 
@@ -16,9 +17,24 @@ interface HeroProps {
 export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
   const [isMuted, setIsMuted] = React.useState(true);
   const [isPaused, setIsPaused] = React.useState(true);
+  const [started, setStarted] = React.useState(false);
+  const [loading, setLoading] = React.useState(false);
+  const posterRef = React.useRef<HTMLImageElement>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const sectionRef = React.useRef<HTMLElement>(null);
   const wantsPlayback = React.useRef(false);
+
+  // A fast start needs no indicator. Never leave a spinner on a stalled connection.
+  React.useEffect(() => {
+    if (isPaused || started) return;
+    const show = window.setTimeout(() => setLoading(true), 300);
+    const hide = window.setTimeout(() => setLoading(false), 5500);
+    return () => {
+      clearTimeout(show);
+      clearTimeout(hide);
+      setLoading(false);
+    };
+  }, [isPaused, started]);
 
   function play(video: HTMLVideoElement) {
     wantsPlayback.current = true;
@@ -41,11 +57,14 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
     const connection = (
       navigator as Navigator & { connection?: { saveData: boolean } }
     ).connection;
-    let automatic = !motion.matches && !connection?.saveData;
+    const poster = posterRef.current;
+    let automatic =
+      !motion.matches && !connection?.saveData && !wantsPlayback.current;
     let visible = false;
     let ready = false;
     function sync() {
       if (!video) return;
+      if (wantsPlayback.current) automatic = false;
       if (!visible || document.hidden) {
         video.pause();
         video.muted = true;
@@ -74,18 +93,30 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
       video.pause();
       setIsPaused(true);
     };
-    if (document.readyState === "complete") loaded();
-    else window.addEventListener("load", loaded, { once: true });
+    if (!poster || poster.complete) loaded();
+    else {
+      poster.addEventListener("load", loaded);
+      poster.addEventListener("error", loaded);
+    }
     document.addEventListener("visibilitychange", sync);
     motion.addEventListener("change", reduce);
     return () => {
       observer.disconnect();
-      window.removeEventListener("load", loaded);
+      poster?.removeEventListener("load", loaded);
+      poster?.removeEventListener("error", loaded);
       document.removeEventListener("visibilitychange", sync);
       motion.removeEventListener("change", reduce);
       video.pause();
     };
   }, [videoUrl]);
+
+  function playbackFailed() {
+    wantsPlayback.current = false;
+    videoRef.current?.pause();
+    setStarted(false);
+    setIsPaused(true);
+    setIsMuted(true);
+  }
 
   function togglePlayback() {
     const video = videoRef.current;
@@ -157,6 +188,23 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
       {/* ========================================================================= */}
       {/* BACKGROUND VIDEO LAYER - Clean, Vibrant, Unobstructed                     */}
       {/* ========================================================================= */}
+      <img
+        ref={posterRef}
+        src="/hero/signal-poster.webp"
+        alt=""
+        fetchPriority="high"
+        className={`absolute inset-0 size-full object-cover pointer-events-none motion-safe:transition-opacity motion-safe:duration-300 ${started ? "opacity-0" : "opacity-85"}`}
+      />
+      {loading && !started && !isPaused && (
+        <div
+          aria-hidden="true"
+          className="hero-loader absolute top-8 left-4 z-20 flex pointer-events-none sm:top-8 sm:left-8"
+        >
+          {[4, 3, 5, 1, 2].map((index) => (
+            <Glyph key={index} index={index} className="size-4 sm:size-8" />
+          ))}
+        </div>
+      )}
       {videoUrl ? (
         <video
           ref={videoRef}
@@ -165,8 +213,9 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
           loop
           playsInline
           preload="none"
-          poster="/hero/signal-poster.webp"
-          className="absolute inset-0 w-full h-full object-cover opacity-85 pointer-events-none"
+          onPlaying={() => setStarted(true)}
+          onError={playbackFailed}
+          className={`absolute inset-0 size-full object-cover pointer-events-none motion-safe:transition-opacity motion-safe:duration-300 ${started ? "opacity-85" : "opacity-0"}`}
         >
           {videoUrl === HERO_CONFIG.videoUrl && (
             <>
@@ -176,7 +225,11 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
                 type="video/mp4"
               />
               <source src={HERO_CONFIG.videoUrl} type="video/webm" />
-              <source src={HERO_CONFIG.videoFallbackUrl} type="video/mp4" />
+              <source
+                onError={playbackFailed}
+                src={HERO_CONFIG.videoFallbackUrl}
+                type="video/mp4"
+              />
             </>
           )}
         </video>
