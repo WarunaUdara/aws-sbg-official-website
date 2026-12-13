@@ -36,10 +36,31 @@ export const Route = createRootRouteWithContext<{
 });
 
 function RootComponent() {
+  useEffect(() => {
+    const timer = window.setTimeout(
+      () => delete document.documentElement.dataset.intro,
+      1200,
+    );
+    return () => window.clearTimeout(timer);
+  }, []);
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+          if (location.pathname === "/" && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            try {
+              if (!sessionStorage.getItem("usj-intro")) {
+                sessionStorage.setItem("usj-intro", "seen");
+                document.documentElement.dataset.intro = "show";
+              }
+            } catch {}
+          }
+        `,
+          }}
+        />
       </head>
       <body
         className="min-h-screen bg-[#0D0D0D] text-slate-100 flex flex-col font-sans selection:bg-[#FF9900]/30 selection:text-[#FF9900]"

@@ -536,17 +536,35 @@ footer .chapter-logo {
   }
 }
 
+
+.chapter-intro { display: none; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .hero-loader svg {
-    animation: builder-step 1s ease-in-out 5;
+  html[data-intro] .chapter-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1.5rem;
+    background: var(--color-canvas);
+    pointer-events: none;
+    animation: intro-exit 240ms ease-out 660ms forwards;
   }
-  .hero-loader svg:nth-child(2) { animation-delay: 80ms; }
-  .hero-loader svg:nth-child(3) { animation-delay: 160ms; }
-  .hero-loader svg:nth-child(4) { animation-delay: 240ms; }
-  .hero-loader svg:nth-child(5) { animation-delay: 320ms; }
+  html[data-intro]:focus-within .chapter-intro { display: none; }
+  .chapter-intro svg {
+    animation: tile-arrive 400ms cubic-bezier(.22,1,.36,1) backwards;
+  }
+  .chapter-intro svg:nth-child(2) { animation-delay: 60ms; }
+  .chapter-intro svg:nth-child(3) { animation-delay: 120ms; }
+  .chapter-intro svg:nth-child(4) { animation-delay: 180ms; }
+  .chapter-intro svg:nth-child(5) { animation-delay: 240ms; }
 }
 
-@keyframes builder-step {
-  0%, 60%, 100% { transform: none; }
-  30% { transform: translateY(-6px) rotate(90deg); }
+@keyframes tile-arrive {
+  from { opacity: 0; transform: translateY(16px) rotate(-90deg) scale(.65); }
+}
+@keyframes intro-exit {
+  to { opacity: 0; visibility: hidden; }
 }
