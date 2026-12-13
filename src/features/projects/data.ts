@@ -1,14 +1,5 @@
 export const projects = [
   {
-    title: "Aegis · Shipment tracking on Amazon EKS",
-    author: "Waruna Udara",
-    topic: "Applications",
-    summary:
-      "A Rust API forwards shipment updates over gRPC. PostgreSQL saves each change with its event, and a relay publishes it to NATS JetStream for safe retries.",
-    stack: ["Rust", "PostgreSQL", "NATS", "OpenTofu", "Argo CD"],
-    url: "https://github.com/zenops-labs/aegis-gitops",
-  },
-  {
     title: "Serverless AWS compliance checks",
     author: "Eranga",
     topic: "Security",
@@ -95,5 +86,14 @@ export const projects = [
       "Jenkins builds Docker images, pushes them to Amazon ECR and deploys the containers to Amazon ECS.",
     stack: ["Jenkins", "Docker", "Amazon ECR", "Amazon ECS"],
     url: "https://github.com/erangaKavisanka/vprofile-v5-ci-cd-pipeline-jenkins",
+  },
+  {
+    title: "Aegis · Shipment tracking on Amazon EKS",
+    author: "Waruna Udara",
+    topic: "Applications",
+    summary:
+      "A Rust API forwards shipment updates over gRPC. PostgreSQL saves each change with its event, and a relay publishes it to NATS JetStream for safe retries.",
+    stack: ["Rust", "PostgreSQL", "NATS", "OpenTofu", "Argo CD"],
+    url: "https://github.com/zenops-labs/aegis-gitops",
   },
 ];
