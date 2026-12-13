@@ -31,7 +31,6 @@ export const MOCK_TEAM: TeamMember[] = [
     avatarUrl: '/team/erangha.jpg',
     bio: 'Designs coding labs and helps students build apps on AWS.',
     certifications: ['AWS Certified Cloud Practitioner', 'Kubernetes and Cloud Native Associate (KCNA)'],
-    github: 'https://github.com',
     linkedin: 'https://www.linkedin.com/in/eranga-kavisanka-7249592a8/',
   },
   {
