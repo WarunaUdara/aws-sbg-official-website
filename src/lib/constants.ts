@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
   ogImageAlt:
     "AWS Student Builder Group USJ | University of Sri Jayewardenepura",
   links: {
-    github: "https://github.com/University-Of-Sri-Jayewardenepura",
+    github: "https://github.com/universitysjp",
     linkedin: "https://www.linkedin.com/company/aws-sbg-usj/",
     meetup:
       "https://www.meetup.com/aws-sbg-at-univ-of-sri-jayewardenepura-mattegoda-campus/",
