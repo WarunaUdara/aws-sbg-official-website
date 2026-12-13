@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
 import { Container } from "./Container";
-import { Glyph } from "./BuilderArt";
 
 export function Footer() {
   const { links } = SITE_CONFIG;
@@ -10,7 +9,7 @@ export function Footer() {
       <Container className="py-12 grid gap-9 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
         <div className="sm:col-span-2 lg:col-span-1">
           <div className="flex items-center gap-3 mb-4 text-white">
-            <Glyph index={1} />
+            <img src="/icons/sbg-icon-only.png" alt="" width="44" height="44" />
             {SITE_CONFIG.name}
           </div>
           <p className="text-sm">

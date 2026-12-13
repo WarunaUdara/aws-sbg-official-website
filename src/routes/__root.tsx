@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   Outlet,
   ScrollRestoration,
@@ -19,23 +20,6 @@ export const Route = createRootRouteWithContext<{
     return {
       meta: [...seo.meta],
       links: [
-        {
-          rel: "preconnect",
-          href: "https://fonts.googleapis.com",
-        },
-        {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-        },
-        {
-          crossOrigin: "anonymous",
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-        },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Noto+Serif+Sinhala:wght@100..900&family=Oxanium:wght@200..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Rethink+Sans:ital,wght@0,400..800;1,400..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap",
-        },
         {
           rel: "icon",
           type: "image/png",
@@ -73,8 +57,24 @@ function RootComponent() {
         </main>
         <Footer />
         <ScrollRestoration />
+        <DeferredFonts />
         <Scripts />
       </body>
     </html>
   );
+}
+function DeferredFonts() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const enable = () => setReady(true);
+    if (document.readyState === "complete") enable();
+    else window.addEventListener("load", enable, { once: true });
+    return () => window.removeEventListener("load", enable);
+  }, []);
+  return ready ? (
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    />
+  ) : null;
 }

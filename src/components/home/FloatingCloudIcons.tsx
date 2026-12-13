@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 const lower = [
   "amazon-rds",
   "amazon-bedrock",
@@ -16,6 +16,7 @@ const upper = [
   "amazon-cloudwatch",
 ];
 export function FloatingCloudIcons({ reverse = false }: { reverse?: boolean }) {
+  const [near, setNear] = useState(false);
   const services = reverse ? lower : upper;
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -25,10 +26,23 @@ export function FloatingCloudIcons({ reverse = false }: { reverse?: boolean }) {
       ([entry]) => {
         el.classList.toggle("in-view", entry.isIntersecting);
       },
-      { threshold: 0.5 },
+      { threshold: 0 },
     );
+    const preload = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true);
+          preload.disconnect();
+        }
+      },
+      { rootMargin: "400px" },
+    );
+    preload.observe(el);
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      preload.disconnect();
+    };
   }, []);
   return (
     <div ref={ref} aria-hidden="true" className="flex justify-center">
@@ -39,6 +53,7 @@ export function FloatingCloudIcons({ reverse = false }: { reverse?: boolean }) {
               key={String(pulse)}
               d="M0 72H140L180 32H300L340 72H460L500 32H620L660 72H780L820 32H960"
               stroke={pulse ? "var(--iris)" : "var(--rule)"}
+              pathLength="1000"
               strokeWidth="2"
               fill="none"
               className={pulse ? "signal" : ""}
@@ -54,7 +69,7 @@ export function FloatingCloudIcons({ reverse = false }: { reverse?: boolean }) {
               >
                 <g
                   className="service"
-                  style={{ animationDelay: `${i * 0.6}s` }}
+                  style={{ animationDelay: `${i * 0.6 + 0.1}s` }}
                 >
                   <rect
                     x="-26"
@@ -64,14 +79,16 @@ export function FloatingCloudIcons({ reverse = false }: { reverse?: boolean }) {
                     fill="#191919"
                     stroke="currentColor"
                   />
-                  <image
-                    href={`/icons/aws-services/${slug}.svg`}
-                    x="-21"
-                    y="-21"
-                    width="42"
-                    height="42"
-                    style={{ filter: "grayscale(1)" }}
-                  />
+                  {near && (
+                    <image
+                      href={`/icons/aws-services/${slug}.svg`}
+                      x="-21"
+                      y="-21"
+                      width="42"
+                      height="42"
+                      style={{ filter: "grayscale(1)" }}
+                    />
+                  )}
                 </g>
               </g>
             );

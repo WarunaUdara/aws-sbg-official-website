@@ -14,151 +14,96 @@ interface HeroProps {
 }
 
 export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
-  const [isVideoLoaded, setIsVideoLoaded] = React.useState<boolean>(false);
-  const [isMuted, setIsMuted] = React.useState<boolean>(true);
-  const [isPaused, setIsPaused] = React.useState<boolean>(false);
+  const [isMuted, setIsMuted] = React.useState(true);
+  const [isPaused, setIsPaused] = React.useState(true);
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const sectionRef = React.useRef<HTMLElement>(null);
-  const isHeroInViewRef = React.useRef<boolean>(true);
-  const isPlaybackPausedRef = React.useRef<boolean>(false);
+  const wantsPlayback = React.useRef(false);
 
-  // Default volume set to half (50%)
-  const DEFAULT_VOLUME = 0.5;
+  function play(video: HTMLVideoElement) {
+    wantsPlayback.current = true;
+    setIsPaused(false);
+    video.play().catch((error) => {
+      if (error.name === "AbortError") return;
+      wantsPlayback.current = false;
+      setIsPaused(true);
+      video.muted = true;
+      setIsMuted(true);
+    });
+  }
 
-  // Handle autoplay with audio; fall back gracefully if browser restricts unmuted autoplay
   React.useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
-
-    video.volume = DEFAULT_VOLUME;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      isPlaybackPausedRef.current = true;
-      setIsPaused(true);
-      return;
-    }
-    video.muted = isMuted;
-
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        // Browser autoplay policy restricted unmuted playback on initial load
-        // Fall back to muted so video starts playing immediately
+    const section = sectionRef.current;
+    if (!video || !section) return;
+    video.volume = 0.5;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = (
+      navigator as Navigator & { connection?: { saveData: boolean } }
+    ).connection;
+    let automatic = !motion.matches && !connection?.saveData;
+    let visible = false;
+    let ready = false;
+    function sync() {
+      if (!video) return;
+      if (!visible || document.hidden) {
+        video.pause();
         video.muted = true;
         setIsMuted(true);
-        video.play().catch(() => {});
-      });
+      } else if (wantsPlayback.current || (automatic && ready)) {
+        automatic = false;
+        play(video);
+      }
     }
-  }, []);
-
-  // 1. Stop video and disable sound when scrolling to the next section
-  // 2. Resume video (muted) when scrolling back into the hero section
-  React.useEffect(() => {
-    const section = sectionRef.current;
-    const video = videoRef.current;
-    if (!section || !video) return;
-
-    let isInitialMount = true;
-
     const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const isVisible =
-            entry.isIntersecting && entry.intersectionRatio > 0.2;
-
-          if (!isVisible) {
-            // Scrolled out of view / user moved to the next section
-            isHeroInViewRef.current = false;
-            if (!video.paused) {
-              video.pause();
-            }
-            // Disable sound even if it was previously enabled
-            video.muted = true;
-            setIsMuted(true);
-          } else {
-            // Scrolled back into hero section
-            isHeroInViewRef.current = true;
-            if (
-              !isInitialMount &&
-              !document.hidden &&
-              !isPlaybackPausedRef.current
-            ) {
-              // Resumes playing muted because sound was disabled on scroll out
-              video.play().catch(() => {});
-            }
-          }
-        }
-        isInitialMount = false;
+      ([entry]) => {
+        visible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+        sync();
       },
-      {
-        threshold: [0, 0.1, 0.2, 0.3, 0.5],
-      },
+      { threshold: [0, 0.15] },
     );
-
     observer.observe(section);
-
+    const loaded = () => {
+      ready = true;
+      sync();
+    };
+    const reduce = () => {
+      if (!motion.matches) return;
+      automatic = false;
+      wantsPlayback.current = false;
+      video.pause();
+      setIsPaused(true);
+    };
+    if (document.readyState === "complete") loaded();
+    else window.addEventListener("load", loaded, { once: true });
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", reduce);
     return () => {
       observer.disconnect();
+      window.removeEventListener("load", loaded);
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", reduce);
+      video.pause();
     };
-  }, []);
+  }, [videoUrl]);
 
-  // Stop video and disable sound when user leaves the tab to another non-relevant tab
-  React.useEffect(() => {
-    const handleVisibilityChange = () => {
-      const video = videoRef.current;
-      if (!video) return;
-
-      if (document.hidden) {
-        // User switched to another tab
-        if (!video.paused) {
-          video.pause();
-        }
-        // Disable sound even if it was previously enabled
-        video.muted = true;
-        setIsMuted(true);
-      } else {
-        // User returned to this tab; only resume if the hero section is currently in view
-        if (isHeroInViewRef.current && !isPlaybackPausedRef.current) {
-          // Resumes playing muted because sound was disabled on tab leave
-          video.play().catch(() => {});
-        }
-      }
-    };
-
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    return () => {
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-    };
-  }, []);
-
-  const toggleSound = () => {
+  function togglePlayback() {
     const video = videoRef.current;
     if (!video) return;
-
-    const nextMuted = !isMuted;
-    video.volume = DEFAULT_VOLUME;
-    video.muted = nextMuted;
-    setIsMuted(nextMuted);
-
-    if (video.paused && !nextMuted) {
-      togglePlayback();
+    if (isPaused) play(video);
+    else {
+      wantsPlayback.current = false;
+      video.pause();
+      setIsPaused(true);
     }
-  };
-
-  const togglePlayback = () => {
+  }
+  function toggleSound() {
     const video = videoRef.current;
     if (!video) return;
-
-    if (video.paused) {
-      isPlaybackPausedRef.current = false;
-      setIsPaused(false);
-      video.play().catch(() => {});
-      return;
-    }
-
-    isPlaybackPausedRef.current = true;
-    setIsPaused(true);
-    video.pause();
-  };
+    video.muted = !video.muted;
+    setIsMuted(video.muted);
+    if (!video.muted && isPaused) play(video);
+  }
 
   return (
     <section
@@ -219,16 +164,9 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
           muted={isMuted}
           loop
           playsInline
-          preload="auto"
-          onLoadedMetadata={(e) => {
-            e.currentTarget.volume = DEFAULT_VOLUME;
-          }}
-          onLoadedData={() => setIsVideoLoaded(true)}
-          onCanPlay={() => setIsVideoLoaded(true)}
-          onPlaying={() => setIsVideoLoaded(true)}
-          className={`absolute -top-6 sm:top-0 inset-x-0 w-full h-[88%] sm:h-full object-cover [object-position:center_18%] sm:[object-position:center_center] z-0 pointer-events-none transition-opacity duration-500 ${
-            isVideoLoaded ? "opacity-85" : "opacity-80"
-          }`}
+          preload="none"
+          poster="/hero/signal-poster.webp"
+          className="absolute inset-0 w-full h-full object-cover opacity-85 pointer-events-none"
         >
           {videoUrl === HERO_CONFIG.videoUrl && (
             <>
