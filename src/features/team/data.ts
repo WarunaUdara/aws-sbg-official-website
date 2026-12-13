@@ -8,6 +8,7 @@ export const MOCK_TEAM: TeamMember[] = [
     faculty: 'Faculty of Engineering',
     avatarUrl: '/team/harishan.jpg',
     bio: 'Leads the group and works with partners to bring workshops to campus.',
+    certifications: ['AWS Certified AI Practitioner', 'AWS Certified Generative AI Developer – Professional'],
     linkedin: 'https://www.linkedin.com/in/harishan-ambihaipahan/',
     github: 'https://github.com/HarishanA21',
   },
@@ -30,7 +31,6 @@ export const MOCK_TEAM: TeamMember[] = [
     avatarUrl: '/team/erangha.jpg',
     bio: 'Designs coding labs and helps students build apps on AWS.',
     certifications: ['AWS Certified Cloud Practitioner', 'Kubernetes and Cloud Native Associate (KCNA)'],
-    github: 'https://github.com',
     linkedin: 'https://www.linkedin.com/in/eranga-kavisanka-7249592a8/',
   },
   {

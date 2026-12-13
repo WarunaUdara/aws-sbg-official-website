@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   name: "AWS Student Builder Group USJ",
   shortName: "AWS SBG USJ",
   university: "University of Sri Jayewardenepura",
-  tagline: "Learn AWS together at USJ",
+  tagline: "AWS Student Builder Group USJ",
   description:
     "Join AWS Student Builder Group at the University of Sri Jayewardenepura in Sri Lanka for hands-on workshops and cloud projects.",
   url: "https://aws-sbg-usj.pages.dev",
