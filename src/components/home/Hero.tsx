@@ -1,154 +1,164 @@
-import * as React from "react"
-import { Link } from "@tanstack/react-router"
-import { Pause, Play, Volume2, VolumeX, Calendar } from "lucide-react"
-import { ShinyText } from "@/components/ui/ShinyText"
-import { WhatsAppIcon } from "@/components/ui/icons"
-import { HERO_CONFIG, SITE_CONFIG } from "@/lib/constants"
+import * as React from "react";
+import { Link } from "@tanstack/react-router";
+import { Pause, Play, Volume2, VolumeX, Calendar } from "lucide-react";
+
+import { WhatsAppIcon } from "@/components/ui/icons";
+import { HERO_CONFIG, SITE_CONFIG } from "@/lib/constants";
 
 interface HeroProps {
   /**
    * Optional custom video URL. Defaults to HERO_CONFIG.videoUrl from constants.ts.
    * You can pass an external MP4/WebM URL or a local path like "/hero/hero-bg.mp4"
    */
-  videoUrl?: string
+  videoUrl?: string;
 }
 
 export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
-  const [isVideoLoaded, setIsVideoLoaded] = React.useState<boolean>(false)
-  const [isMuted, setIsMuted] = React.useState<boolean>(true)
-  const [isPaused, setIsPaused] = React.useState<boolean>(false)
-  const videoRef = React.useRef<HTMLVideoElement>(null)
-  const sectionRef = React.useRef<HTMLElement>(null)
-  const isHeroInViewRef = React.useRef<boolean>(true)
-  const isPlaybackPausedRef = React.useRef<boolean>(false)
+  const [isVideoLoaded, setIsVideoLoaded] = React.useState<boolean>(false);
+  const [isMuted, setIsMuted] = React.useState<boolean>(true);
+  const [isPaused, setIsPaused] = React.useState<boolean>(false);
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+  const sectionRef = React.useRef<HTMLElement>(null);
+  const isHeroInViewRef = React.useRef<boolean>(true);
+  const isPlaybackPausedRef = React.useRef<boolean>(false);
 
   // Default volume set to half (50%)
-  const DEFAULT_VOLUME = 0.5
+  const DEFAULT_VOLUME = 0.5;
 
   // Handle autoplay with audio; fall back gracefully if browser restricts unmuted autoplay
   React.useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
+    const video = videoRef.current;
+    if (!video) return;
 
-    video.volume = DEFAULT_VOLUME
-    video.muted = isMuted
+    video.volume = DEFAULT_VOLUME;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      isPlaybackPausedRef.current = true;
+      setIsPaused(true);
+      return;
+    }
+    video.muted = isMuted;
 
-    const playPromise = video.play()
+    const playPromise = video.play();
     if (playPromise !== undefined) {
       playPromise.catch(() => {
         // Browser autoplay policy restricted unmuted playback on initial load
         // Fall back to muted so video starts playing immediately
-        video.muted = true
-        setIsMuted(true)
-        video.play().catch(() => {})
-      })
+        video.muted = true;
+        setIsMuted(true);
+        video.play().catch(() => {});
+      });
     }
-  }, [])
+  }, []);
 
   // 1. Stop video and disable sound when scrolling to the next section
   // 2. Resume video (muted) when scrolling back into the hero section
   React.useEffect(() => {
-    const section = sectionRef.current
-    const video = videoRef.current
-    if (!section || !video) return
+    const section = sectionRef.current;
+    const video = videoRef.current;
+    if (!section || !video) return;
 
-    let isInitialMount = true
+    let isInitialMount = true;
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          const isVisible = entry.isIntersecting && entry.intersectionRatio > 0.2
+          const isVisible =
+            entry.isIntersecting && entry.intersectionRatio > 0.2;
 
           if (!isVisible) {
             // Scrolled out of view / user moved to the next section
-            isHeroInViewRef.current = false
+            isHeroInViewRef.current = false;
             if (!video.paused) {
-              video.pause()
+              video.pause();
             }
             // Disable sound even if it was previously enabled
-            video.muted = true
-            setIsMuted(true)
+            video.muted = true;
+            setIsMuted(true);
           } else {
             // Scrolled back into hero section
-            isHeroInViewRef.current = true
-            if (!isInitialMount && !document.hidden && !isPlaybackPausedRef.current) {
+            isHeroInViewRef.current = true;
+            if (
+              !isInitialMount &&
+              !document.hidden &&
+              !isPlaybackPausedRef.current
+            ) {
               // Resumes playing muted because sound was disabled on scroll out
-              video.play().catch(() => {})
+              video.play().catch(() => {});
             }
           }
         }
-        isInitialMount = false
+        isInitialMount = false;
       },
       {
         threshold: [0, 0.1, 0.2, 0.3, 0.5],
-      }
-    )
+      },
+    );
 
-    observer.observe(section)
+    observer.observe(section);
 
     return () => {
-      observer.disconnect()
-    }
-  }, [])
+      observer.disconnect();
+    };
+  }, []);
 
   // Stop video and disable sound when user leaves the tab to another non-relevant tab
   React.useEffect(() => {
     const handleVisibilityChange = () => {
-      const video = videoRef.current
-      if (!video) return
+      const video = videoRef.current;
+      if (!video) return;
 
       if (document.hidden) {
         // User switched to another tab
         if (!video.paused) {
-          video.pause()
+          video.pause();
         }
         // Disable sound even if it was previously enabled
-        video.muted = true
-        setIsMuted(true)
+        video.muted = true;
+        setIsMuted(true);
       } else {
         // User returned to this tab; only resume if the hero section is currently in view
         if (isHeroInViewRef.current && !isPlaybackPausedRef.current) {
           // Resumes playing muted because sound was disabled on tab leave
-          video.play().catch(() => {})
+          video.play().catch(() => {});
         }
       }
-    }
+    };
 
-    document.addEventListener("visibilitychange", handleVisibilityChange)
+    document.addEventListener("visibilitychange", handleVisibilityChange);
     return () => {
-      document.removeEventListener("visibilitychange", handleVisibilityChange)
-    }
-  }, [])
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, []);
 
   const toggleSound = () => {
-    const video = videoRef.current
-    if (!video) return
+    const video = videoRef.current;
+    if (!video) return;
 
-    const nextMuted = !isMuted
-    video.volume = DEFAULT_VOLUME
-    video.muted = nextMuted
-    setIsMuted(nextMuted)
+    const nextMuted = !isMuted;
+    video.volume = DEFAULT_VOLUME;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
 
-    if (video.paused) {
-      video.play().catch(() => {})
+    if (video.paused && !nextMuted) {
+      togglePlayback();
     }
-  }
+  };
 
   const togglePlayback = () => {
-    const video = videoRef.current
-    if (!video) return
+    const video = videoRef.current;
+    if (!video) return;
 
     if (video.paused) {
-      isPlaybackPausedRef.current = false
-      setIsPaused(false)
-      video.play().catch(() => {})
-      return
+      isPlaybackPausedRef.current = false;
+      setIsPaused(false);
+      video.play().catch(() => {});
+      return;
     }
 
-    isPlaybackPausedRef.current = true
-    setIsPaused(true)
-    video.pause()
-  }
+    isPlaybackPausedRef.current = true;
+    setIsPaused(true);
+    video.pause();
+  };
 
   return (
     <section
@@ -162,11 +172,19 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
         <button
           onClick={togglePlayback}
           className="flex items-center gap-2 px-3.5 py-2 bg-[#0D0D0D]/85 hover:bg-[#151515] border border-white/20 hover:border-[#FF9900]/60 text-xs font-mono text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9900] backdrop-blur-md cursor-pointer rounded-[2px] select-none"
-          aria-label={isPaused ? "Play background video" : "Pause background video"}
+          aria-label={
+            isPaused ? "Play background video" : "Pause background video"
+          }
           title={isPaused ? "Play background video" : "Pause background video"}
         >
-          {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
-          <span className="hidden sm:inline">{isPaused ? "Play" : "Pause"}</span>
+          {isPaused ? (
+            <Play className="w-4 h-4" />
+          ) : (
+            <Pause className="w-4 h-4" />
+          )}
+          <span className="hidden sm:inline">
+            {isPaused ? "Play" : "Pause"}
+          </span>
         </button>
         <button
           onClick={toggleSound}
@@ -177,13 +195,15 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
           {isMuted ? (
             <>
               <VolumeX className="w-4 h-4 text-slate-400 group-hover:text-white" />
-              <span className="text-slate-300 group-hover:text-white">Sound: OFF</span>
+              <span className="text-slate-300 group-hover:text-white">
+                Sound: OFF
+              </span>
             </>
           ) : (
             <>
-              <Volume2 className="w-4 h-4 text-[#FF9900] animate-pulse" />
+              <Volume2 className="w-4 h-4 text-[#FF9900] " />
               <span className="text-white font-bold">Sound: ON</span>
-              <span className="w-1.5 h-1.5 bg-emerald-400 inline-block ml-0.5" />
+              <span className="w-1.5 h-1.5 bg-accent inline-block ml-0.5" />
             </>
           )}
         </button>
@@ -196,13 +216,12 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
         <video
           ref={videoRef}
           src={videoUrl === HERO_CONFIG.videoUrl ? undefined : videoUrl}
-          autoPlay
           muted={isMuted}
           loop
           playsInline
           preload="auto"
           onLoadedMetadata={(e) => {
-            e.currentTarget.volume = DEFAULT_VOLUME
+            e.currentTarget.volume = DEFAULT_VOLUME;
           }}
           onLoadedData={() => setIsVideoLoaded(true)}
           onCanPlay={() => setIsVideoLoaded(true)}
@@ -213,7 +232,11 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
         >
           {videoUrl === HERO_CONFIG.videoUrl && (
             <>
-              <source media="(width < 40rem)" src={HERO_CONFIG.mobileVideoUrl} type="video/mp4" />
+              <source
+                media="(width < 40rem)"
+                src={HERO_CONFIG.mobileVideoUrl}
+                type="video/mp4"
+              />
               <source src={HERO_CONFIG.videoUrl} type="video/webm" />
               <source src={HERO_CONFIG.videoFallbackUrl} type="video/mp4" />
             </>
@@ -238,23 +261,20 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
           {/* Bottom Left: Headline & Body Copy */}
           <div className="lg:col-span-8 space-y-4">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-black/60 border border-white/20 text-xs font-mono uppercase tracking-wider text-[#FF9900]">
-              <img src="/icons/sbg-icon-only.png" alt="AWS SBG" className="w-4 h-4 object-contain shrink-0" />
+              <img
+                src="/icons/sbg-icon-only.png"
+                alt="AWS SBG"
+                className="w-4 h-4 object-contain shrink-0"
+              />
               <span>AWS Student Builder Group USJ</span>
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white font-display leading-[1.08] text-balance">
-              Where Student Builders <br />
-              <ShinyText
-                text="Architect the Cloud."
-                color="#FF9900"
-                shineColor="#FFFFFF"
-                speed={3}
-                spread={120}
-              />
+              {SITE_CONFIG.tagline}
             </h1>
 
             <p className="text-base sm:text-lg text-slate-200 font-sans max-w-2xl leading-relaxed text-pretty">
-              Build real cloud systems at USJ. Learn AWS, explore GenAI with Amazon Bedrock, and launch production projects with student developers.
+              {SITE_CONFIG.description}
             </p>
           </div>
 
@@ -268,7 +288,7 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
               className="flex items-center gap-2 px-6 py-3.5 bg-[#FF9900] hover:bg-[#FF9900]/90 text-[#0D0D0D] text-sm font-mono font-bold tracking-wider uppercase transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9900] active:scale-[0.96] rounded-[2px] cursor-pointer"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#0D0D0D]" />
-              <span>Join WhatsApp</span>
+              <span>Follow on WhatsApp</span>
             </a>
 
             {/* Secondary CTA (Explore Workshops) */}
@@ -283,5 +303,5 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
         </div>
       </div>
     </section>
-  )
+  );
 }
