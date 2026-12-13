@@ -21,9 +21,9 @@ export const SITE_CONFIG = {
     awsAcademy: "https://www.awsacademy.com/vforcesite/LMS_Login",
   },
   stats: [
-    { label: "Active Builders", value: "350+" },
-    { label: "Hands-on Workshops", value: "24+" },
-    { label: "Certifications Pursued", value: "40+" },
+    { label: "Active Builders", value: "400+" },
+    { label: "Hands-on Workshops", value: "2+" },
+    { label: "Certifications Pursued", value: "30+" },
     { label: "Cloud Projects Built", value: "15+" },
   ],
 }
