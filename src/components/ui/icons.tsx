@@ -12,10 +12,14 @@ export function GithubIcon({ className = "w-4 h-4" }: { className?: string }) {
         clipRule="evenodd"
       />
     </svg>
-  )
+  );
 }
 
-export function LinkedinIcon({ className = "w-4 h-4" }: { className?: string }) {
+export function LinkedinIcon({
+  className = "w-4 h-4",
+}: {
+  className?: string;
+}) {
   return (
     <svg
       className={className}
@@ -25,26 +29,30 @@ export function LinkedinIcon({ className = "w-4 h-4" }: { className?: string }) 
     >
       <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
     </svg>
-  )
+  );
 }
 
 export function MeetupIcon({
   className = "w-4 h-4",
   alt = "Meetup",
 }: {
-  className?: string
-  alt?: string
+  className?: string;
+  alt?: string;
 }) {
   return (
     <img
       src="/icons/meetup.svg"
       alt={alt}
-      className={`block object-contain shrink-0 ${className}`}
+      className={`block brightness-0 invert object-contain shrink-0 ${className}`}
     />
-  )
+  );
 }
 
-export function WhatsAppIcon({ className = "w-4 h-4" }: { className?: string }) {
+export function WhatsAppIcon({
+  className = "w-4 h-4",
+}: {
+  className?: string;
+}) {
   return (
     <svg
       className={className}
@@ -54,6 +62,5 @@ export function WhatsAppIcon({ className = "w-4 h-4" }: { className?: string }) 
     >
       <path d="M12.031 2c-5.508 0-9.984 4.477-9.984 9.984 0 1.76.46 3.479 1.332 4.992l-1.379 5.024 5.166-1.354a9.923 9.923 0 0 0 4.865 1.258h.004c5.508 0 9.984-4.477 9.984-9.984 0-2.668-1.04-5.176-2.928-7.064A9.924 9.924 0 0 0 12.031 2zm5.792 14.18c-.244.688-1.42 1.312-1.956 1.396-.492.076-1.12.112-3.24-.764-2.584-1.068-4.22-3.708-4.348-3.88-.128-.172-1.048-1.396-1.048-2.664 0-1.268.664-1.892.9-2.148.236-.256.516-.32.688-.32.172 0 .344.004.492.012.16.008.376-.06.588.448.22.524.748 1.824.812 1.956.064.132.108.288.02.46-.088.172-.132.28-.264.432-.132.152-.276.34-.396.456-.132.128-.268.268-.116.532.152.264.676 1.116 1.452 1.808 1 .892 1.844 1.168 2.108 1.296.264.128.42.108.576-.072.156-.18.664-.772.844-1.036.18-.264.36-.22.6-.132.24.088 1.52.716 1.78.844.26.128.432.192.496.3.064.108.064.624-.18 1.312z" />
     </svg>
-  )
+  );
 }
-

@@ -1,3 +1,0 @@
-# Cloudflare Pages SPA Redirects
-# Static prerendered pages are served directly; any fallback goes to index.html
-/*    /index.html   200

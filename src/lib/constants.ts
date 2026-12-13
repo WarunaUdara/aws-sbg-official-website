@@ -2,31 +2,32 @@ export const SITE_CONFIG = {
   name: "AWS Student Builder Group USJ",
   shortName: "AWS SBG USJ",
   university: "University of Sri Jayewardenepura",
-  tagline: "Where Student Builders Architect the Cloud",
-  description: "Build real cloud systems at USJ. Learn AWS, explore GenAI with Amazon Bedrock, and launch production projects with student developers.",
+  tagline: "Learn AWS together at USJ",
+  description:
+    "Join AWS Student Builder Group at the University of Sri Jayewardenepura in Sri Lanka for hands-on workshops and cloud projects.",
   url: "https://aws-sbg-usj.pages.dev",
   ogImage: "https://aws-sbg-usj.pages.dev/og-image.webp",
   ogImageWidth: 1731,
   ogImageHeight: 909,
   ogImageType: "image/webp",
-  ogImageAlt: "AWS Student Builder Group USJ | University of Sri Jayewardenepura",
-  githubStars: "1.2k",
+  ogImageAlt:
+    "AWS Student Builder Group USJ | University of Sri Jayewardenepura",
   links: {
     github: "https://github.com/University-Of-Sri-Jayewardenepura",
     linkedin: "https://www.linkedin.com/company/aws-sbg-usj/",
-    meetup: "https://www.meetup.com/aws-sbg-at-univ-of-sri-jayewardenepura-mattegoda-campus/",
+    meetup:
+      "https://www.meetup.com/aws-sbg-at-univ-of-sri-jayewardenepura-mattegoda-campus/",
     whatsapp: "https://whatsapp.com/channel/0029VbDAVOpAjPXPsgKZTW0p",
     usj: "https://www.sjp.ac.lk/",
     email: "awssbgusj@gmail.com",
     awsAcademy: "https://www.awsacademy.com/vforcesite/LMS_Login",
   },
   stats: [
-    { label: "Active Builders", value: "400+" },
-    { label: "Hands-on Workshops", value: "2+" },
-    { label: "Certifications Pursued", value: "30+" },
-    { label: "Cloud Projects Built", value: "15+" },
+    { label: "Active builders", value: "400+" },
+    { label: "Hands-on workshops", value: "2" },
+    { label: "Builders pursuing certification", value: "30+" },
   ],
-}
+};
 
 /**
  * Hero Section Configuration
@@ -56,7 +57,7 @@ export const HERO_CONFIG = {
   // Bottom Left Headline & Description
   headline: "Where Student Builders\nArchitect the Cloud",
   description:
-    "Build real cloud systems at USJ. Learn AWS, explore GenAI with Amazon Bedrock, and launch production projects with student developers.",
+    "Join AWS Student Builder Group at the University of Sri Jayewardenepura in Sri Lanka for hands-on workshops and cloud projects.",
 
   // Bottom Right CTA Action Buttons
   primaryCta: {
@@ -67,7 +68,7 @@ export const HERO_CONFIG = {
     label: "View on GitHub",
     href: "https://github.com/WarunaUdara/aws-sbg-official-website",
   },
-}
+};
 
 export const NAV_LINKS = [
   { label: "Overview", href: "/" },
@@ -75,4 +76,4 @@ export const NAV_LINKS = [
   { label: "Student Projects", href: "/projects" },
   { label: "Team", href: "/team" },
   { label: "Contact", href: "/contact" },
-]
+];

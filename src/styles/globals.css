@@ -10,27 +10,35 @@
 }
 
 @theme {
-  --font-primary: 'Roobert', system-ui, sans-serif;
-  --font-secondary: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-primary: "Roobert", system-ui, sans-serif;
+  --font-secondary:
+    "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
   --font-display: var(--font-primary);
   --font-sans: var(--font-secondary);
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
 }
 
 @layer base {
   :root {
-    --font-primary: 'Roobert', system-ui, sans-serif;
-    --font-secondary: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-primary: "Roobert", system-ui, sans-serif;
+    --font-secondary:
+      "Google Sans Flex", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
     --font-display: var(--font-primary);
     --font-sans: var(--font-secondary);
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-mono:
+      "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      monospace;
 
     /* Official Brand Colors */
-    --builder-orange: #FF9900;
-    --builder-orange-light: #FFB84D;
-    --builder-dark: #0D0D0D;
+    --builder-orange: var(--color-accent);
+    --builder-orange-light: #ffb84d;
+    --builder-dark: var(--color-canvas);
     --builder-surface: #151515;
-    --builder-surface-hover: #1D1D1D;
+    --builder-surface-hover: #1d1d1d;
     --builder-border: rgba(255, 255, 255, 0.14);
   }
 
@@ -95,8 +103,8 @@
 
 /* Modular Architectural Square Grid Backgrounds */
 .bg-builder-grid-dark {
-  background-color: #0D0D0D;
-  background-image: 
+  background-color: #0d0d0d;
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
   background-size: 48px 48px;
@@ -109,19 +117,23 @@
     linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
     linear-gradient(to right, rgba(255, 153, 0, 0.07) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 153, 0, 0.07) 1px, transparent 1px);
-  background-size: 48px 48px, 48px 48px, 240px 240px, 240px 240px;
+  background-size:
+    48px 48px,
+    48px 48px,
+    240px 240px,
+    240px 240px;
 }
 
 .bg-builder-grid-orange {
-  background-color: #FF9900;
-  background-image: 
+  background-color: #ff9900;
+  background-image:
     linear-gradient(to right, rgba(0, 0, 0, 0.12) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .bg-builder-grid-fine {
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(255, 153, 0, 0.12) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 153, 0, 0.12) 1px, transparent 1px);
   background-size: 24px 24px;
@@ -129,17 +141,26 @@
 
 /* Halftone / Dither Dot Matrix pattern (inspired by Unkey / React Bits) */
 .bg-dot-matrix {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.16) 1px,
+    transparent 1px
+  );
   background-size: 8px 8px;
 }
 
 .bg-dot-matrix-fine {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.12) 1px,
+    transparent 1px
+  );
   background-size: 6px 6px;
 }
 
 .bg-dot-matrix-orange {
-  background-image: radial-gradient(rgba(255, 153, 0, 0.28) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(
+    rgba(255, 153, 0, 0.28) 1.5px,
+    transparent 1.5px
+  );
   background-size: 10px 10px;
 }
 
@@ -172,18 +193,18 @@
 }
 
 .builder-block-orange {
-  background-color: #FF9900;
-  color: #0D0D0D;
+  background-color: #ff9900;
+  color: #0d0d0d;
 }
 
 .builder-block-dark {
   background-color: #151515;
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 /* Gradient text utility */
 .aws-gradient-text {
-  background: linear-gradient(135deg, #FF9900 0%, #FFB84D 60%, #FFA41C 100%);
+  background: linear-gradient(135deg, #ff9900 0%, #ffb84d 60%, #ffa41c 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -193,7 +214,10 @@
   position: relative;
   background: rgba(21, 21, 21, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .aws-card-glow:hover {
@@ -215,14 +239,14 @@
 .hero-bottom-scrim {
   background: linear-gradient(
     to top,
-    #0D0D0D 0%,
-    #0D0D0D 18%,
+    #0d0d0d 0%,
+    #0d0d0d 18%,
     rgba(13, 13, 13, 0.98) 28%,
     rgba(13, 13, 13, 0.94) 38%,
     rgba(13, 13, 13, 0.86) 48%,
     rgba(13, 13, 13, 0.74) 58%,
     rgba(13, 13, 13, 0.58) 68%,
-    rgba(13, 13, 13, 0.40) 78%,
+    rgba(13, 13, 13, 0.4) 78%,
     rgba(13, 13, 13, 0.24) 86%,
     rgba(13, 13, 13, 0.12) 92%,
     rgba(13, 13, 13, 0.04) 97%,
@@ -235,7 +259,7 @@
     to bottom,
     rgba(13, 13, 13, 0.92) 0%,
     rgba(13, 13, 13, 0.75) 30%,
-    rgba(13, 13, 13, 0.40) 60%,
+    rgba(13, 13, 13, 0.4) 60%,
     rgba(13, 13, 13, 0.14) 85%,
     rgba(13, 13, 13, 0) 100%
   );
@@ -248,7 +272,10 @@
 .floating-cloud-icon {
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
   opacity: 0.9;
-  transition: opacity 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  transition:
+    opacity 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -268,4 +295,164 @@
   .floating-cloud-icon {
     transition: none;
   }
+}
+
+@theme {
+  --color-accent: #ff9900;
+  --color-canvas: #0d0d0d;
+  --color-rule: #333;
+}
+:root {
+  --rule: var(--color-rule);
+  --iris: #ba91ff;
+  --paper: #f5f5f5;
+}
+html {
+  scroll-padding-top: 5rem;
+}
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background: var(--paper);
+  color: var(--color-canvas);
+  padding: 0.75rem 1.125rem;
+  font-weight: 600;
+  transition: background-color 0.18s;
+}
+.action:hover {
+  background: var(--color-accent);
+}
+.directory {
+  display: grid;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.directory > * {
+  background: var(--color-canvas);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  min-width: 0;
+}
+.directory h2,
+.directory h3 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+.directory p {
+  color: #ccc;
+  line-height: 1.6;
+  margin-top: 0.75rem;
+}
+.directory a:hover {
+  background: var(--builder-surface);
+}
+.service {
+  color: var(--rule);
+}
+.signal {
+  stroke-dasharray: 60 940;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .in-view .signal {
+    animation: route-pulse 3.6s linear infinite;
+  }
+  .in-view .service {
+    animation: receive 3.6s ease-in-out infinite;
+  }
+}
+@keyframes route-pulse {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+@keyframes receive {
+  0%,
+  17%,
+  100% {
+    transform: scale(1);
+    color: var(--rule);
+  }
+  8% {
+    transform: scale(1.15);
+    color: var(--color-accent);
+  }
+}
+footer a:hover,
+main a.underline:hover {
+  color: var(--color-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .cascade svg {
+      animation: assemble linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+  .directory article svg {
+    transition: transform 0.35s ease;
+  }
+  .directory article:hover svg {
+    transform: rotate(90deg);
+  }
+}
+@keyframes assemble {
+  from {
+    transform: scale(0.5) rotate(-45deg);
+    opacity: 0.3;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* The tile edge sets the scale of the whole chapter signature. */
+.chapter-logo {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font: 400 clamp(29px, 10vw, 40px)/1 var(--font-mono);
+  white-space: nowrap;
+  color: white;
+}
+.chapter-name {
+  margin-inline: 1em;
+  font-size: 0.35em;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+.chapter-campus {
+  padding-inline: 0.78em;
+  border-left: 1px solid #777;
+  font-size: 0.39em;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.chapter-panel {
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  background-color: #0d0d0d;
+  background-image: radial-gradient(#393939 0.9px, transparent 1px);
+  background-size: 14px 14px;
+  border: 1px solid var(--rule);
+  aspect-ratio: 2;
+}
+.chapter-panel .chapter-logo {
+  font-size: 9.8cqw;
+  background-color: #0d0d0d;
+  padding: 0.45em;
+}
+header .chapter-logo {
+  font-size: clamp(25px, calc(10vw - 5px), 40px);
+}
+footer .chapter-logo {
+  font-size: clamp(29px, calc(10vw - 2px), 40px);
 }
