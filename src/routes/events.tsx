@@ -14,6 +14,7 @@ const workshops = [
     date: "2026-12-04",
     month: "Dec",
     time: "7–9 PM",
+    platform: "Zoom",
     glyph: 4,
   },
   {
@@ -24,7 +25,7 @@ const workshops = [
     date: "2026-10-27",
     month: "Oct",
     time: "7 PM onwards",
-    platform: "Google Meet",
+    platform: "Zoom",
     glyph: 5,
   },
 ];

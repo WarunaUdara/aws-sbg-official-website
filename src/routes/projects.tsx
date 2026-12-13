@@ -3,7 +3,6 @@ import { Container } from "@/components/common/Container";
 import { useState } from "react";
 import { projects } from "@/features/projects/data";
 import { Glyph, PageTitle } from "@/components/common/BuilderArt";
-import { SITE_CONFIG } from "@/lib/constants";
 import { createSeoMeta } from "@/lib/seo";
 export const Route = createFileRoute("/projects")({
   head: () =>
@@ -20,7 +19,6 @@ const topics = ["All", ...new Set(projects.map((p) => p.topic))];
 function ProjectsPage() {
   const [topic, setTopic] = useState("All");
   const visible = projects.filter((p) => topic === "All" || p.topic === topic);
-  const { links } = SITE_CONFIG;
   return (
     <Container className="py-14 md:py-20">
       <PageTitle
@@ -106,7 +104,12 @@ function ProjectsPage() {
         <Link className="action" to="/contact/">
           Share your project →
         </Link>
-        <a className="underline underline-offset-4" href={links.github}>
+        <a
+          className="underline underline-offset-4"
+          href="https://github.com/universitysjp"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Explore university repositories ↗
         </a>
       </div>
