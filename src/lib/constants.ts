@@ -38,7 +38,9 @@ export const SITE_CONFIG = {
 export const HERO_CONFIG = {
   // === BACKGROUND VIDEO URL ===
   // Served from public/hero/
-  videoUrl: "/hero/hero-bg-video.webm",
+  videoUrl: "/hero/signal-v2.webm",
+  videoFallbackUrl: "/hero/signal-v2.mp4",
+  mobileVideoUrl: "/hero/signal-v2-mobile.mp4",
   // Video overlay opacity (0 to 1) to guarantee high text contrast
   videoOverlayOpacity: 0.65,
 

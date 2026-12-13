@@ -195,7 +195,9 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
       {videoUrl ? (
         <video
           ref={videoRef}
+          src={videoUrl === HERO_CONFIG.videoUrl ? undefined : videoUrl}
           autoPlay
+          muted={isMuted}
           loop
           playsInline
           preload="auto"
@@ -209,8 +211,13 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
             isVideoLoaded ? "opacity-85" : "opacity-80"
           }`}
         >
-          <source src="/hero/hero-bg-video.webm" type="video/webm" />
-          <source src="/hero/hero-bg-video.mp4" type="video/mp4" />
+          {videoUrl === HERO_CONFIG.videoUrl && (
+            <>
+              <source media="(width < 40rem)" src={HERO_CONFIG.mobileVideoUrl} type="video/mp4" />
+              <source src={HERO_CONFIG.videoUrl} type="video/webm" />
+              <source src={HERO_CONFIG.videoFallbackUrl} type="video/mp4" />
+            </>
+          )}
         </video>
       ) : null}
 
