@@ -1,4 +1,4 @@
-import { BuilderCascade } from "@/components/common/BuilderArt";
+import { ChapterLogo } from "@/components/common/ChapterLogo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
@@ -36,19 +36,8 @@ function HomePage() {
       <LearningTracks />
       <section className="border-y border-rule py-16">
         <Container className="grid md:grid-cols-2 items-center gap-10">
-          <div className="relative bg-neutral-900 flex justify-center">
-            <div className="absolute top-0 right-0 w-[30%]">
-              <BuilderCascade />
-            </div>
-            <div className="absolute bottom-0 left-0 w-[30%] rotate-180">
-              <BuilderCascade offset={3} />
-            </div>
-            <img
-              loading="lazy"
-              src="/icons/sbg-icon-and-name.png"
-              className="w-2/3 max-w-80 aspect-square object-contain"
-              alt="AWS Student Builder Group USJ"
-            />
+          <div className="chapter-panel">
+            <ChapterLogo />
           </div>
           <div>
             <h2 className="font-display text-4xl mb-5">Our group at USJ</h2>

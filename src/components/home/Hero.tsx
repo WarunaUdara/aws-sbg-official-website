@@ -198,15 +198,6 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end justify-between">
           {/* Bottom Left: Headline & Body Copy */}
           <div className="lg:col-span-8 space-y-4">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-black/60 border border-white/20 text-xs font-mono uppercase tracking-wider text-[#FF9900]">
-              <img
-                src="/icons/sbg-icon-only.png"
-                alt="AWS SBG"
-                className="w-4 h-4 object-contain shrink-0"
-              />
-              <span>AWS Student Builder Group USJ</span>
-            </div>
-
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white font-display leading-[1.08] text-balance">
               {SITE_CONFIG.tagline}
             </h1>

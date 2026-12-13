@@ -21,8 +21,16 @@ export function LearningTracks() {
         <div className="directory sm:grid-cols-2 lg:grid-cols-4">
           {paths.map(([title, body], i) => (
             <article key={title}>
-              <Glyph index={i} />
-              <h3 className="mt-7">{title}</h3>
+              <div className="flex justify-between items-start">
+                <span
+                  aria-hidden="true"
+                  className="font-mono text-sm text-neutral-400"
+                >
+                  0{i + 1}
+                </span>
+                <Glyph index={[4, 6, 2, 8][i]} className="size-12 sm:size-14" />
+              </div>
+              <h3 className="mt-9 font-mono tracking-tight">{title}</h3>
               <p>{body}</p>
             </article>
           ))}

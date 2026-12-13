@@ -22,12 +22,12 @@ export const Route = createRootRouteWithContext<{
       links: [
         {
           rel: "icon",
-          type: "image/png",
-          href: "/icons/sbg-icon-only.png",
+          type: "image/svg+xml",
+          href: "/icons/usj-builder.svg",
         },
         {
           rel: "apple-touch-icon",
-          href: "/icons/sbg-icon-only.png",
+          href: "/icons/usj-touch.png",
         },
       ],
     };

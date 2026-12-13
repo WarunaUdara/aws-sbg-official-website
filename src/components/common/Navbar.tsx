@@ -1,3 +1,4 @@
+import { ChapterLogo } from "./ChapterLogo";
 import * as React from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
@@ -21,28 +22,14 @@ export function Navbar() {
       className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0D0D0D]/95 backdrop-blur-md text-white"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-4">
+        <div className="flex h-16 items-center justify-between gap-2 sm:gap-4">
           {/* Left Brand Identity */}
-          <Link to="/" className="flex items-center gap-3 group min-w-0">
-            <div className="flex h-9 w-9 items-center justify-center bg-[#151515] border border-white/20 group-hover:border-[#FF9900] transition-colors p-1 shrink-0">
-              <img
-                src="/icons/sbg-icon-only.png"
-                alt=""
-                className="w-full h-full object-contain"
-              />
-            </div>
-            <div className="flex flex-col justify-center text-left">
-              <span className="font-bold text-sm sm:text-[15px] tracking-tight text-white group-hover:text-[#FF9900] transition-colors leading-tight font-display">
-                AWS Student Builder Group
-              </span>
-              <span className="hidden sm:block sm:text-xs font-mono text-slate-300 leading-tight">
-                University of Sri Jayewardenepura
-              </span>
-            </div>
+          <Link to="/" onClick={() => setIsOpen(false)} className="shrink-0">
+            <ChapterLogo />
           </Link>
 
           {/* Center / Right Navigation Links (Unkey layout) */}
-          <nav className="hidden xl:flex items-center gap-7 text-sm text-slate-200 font-sans">
+          <nav className="hidden xl:flex items-center gap-5 whitespace-nowrap text-sm text-slate-200 font-sans">
             {NAV_LINKS.map((link) => {
               const isActive = currentPath === link.href;
               return (
@@ -71,7 +58,7 @@ export function Navbar() {
               title="Join our WhatsApp Channel"
             >
               <WhatsAppIcon className="w-3.5 h-3.5 " />
-              <span>WhatsApp</span>
+              <span className="sr-only min-[1400px]:not-sr-only">WhatsApp</span>
             </a>
 
             {/* Meetup Group */}
@@ -83,7 +70,7 @@ export function Navbar() {
               title="RSVP on Meetup"
             >
               <MeetupIcon alt="" className="w-3.5 h-3.5" />
-              <span>Meetup</span>
+              <span className="sr-only min-[1400px]:not-sr-only">Meetup</span>
             </a>
 
             {/* GitHub Repo */}

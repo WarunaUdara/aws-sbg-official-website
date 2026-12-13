@@ -412,3 +412,47 @@ main a.underline:hover {
     opacity: 1;
   }
 }
+
+/* The tile edge sets the scale of the whole chapter signature. */
+.chapter-logo {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font: 400 clamp(29px, 10vw, 40px)/1 var(--font-mono);
+  white-space: nowrap;
+  color: white;
+}
+.chapter-name {
+  margin-inline: 1em;
+  font-size: 0.35em;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+}
+.chapter-campus {
+  padding-inline: 0.78em;
+  border-left: 1px solid #777;
+  font-size: 0.39em;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.chapter-panel {
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  background-color: #0d0d0d;
+  background-image: radial-gradient(#393939 0.9px, transparent 1px);
+  background-size: 14px 14px;
+  border: 1px solid var(--rule);
+  aspect-ratio: 2;
+}
+.chapter-panel .chapter-logo {
+  font-size: 9.8cqw;
+  background-color: #0d0d0d;
+  padding: 0.45em;
+}
+header .chapter-logo {
+  font-size: clamp(25px, calc(10vw - 5px), 40px);
+}
+footer .chapter-logo {
+  font-size: clamp(29px, calc(10vw - 2px), 40px);
+}
