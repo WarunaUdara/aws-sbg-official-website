@@ -8,7 +8,7 @@ import { GithubIcon, MeetupIcon, WhatsAppIcon } from "@/components/ui/icons";
 export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
   const routerState = useRouterState();
-  const currentPath = routerState.location.pathname;
+  const currentPath = routerState.location.pathname.replace(/\/$/, "") || "/";
 
   const toggle = React.useRef<HTMLButtonElement>(null);
   return (
@@ -87,7 +87,7 @@ export function Navbar() {
 
             {/* Join Us CTA */}
             <Link
-              to="/contact"
+              to="/contact/"
               className="px-4 py-1.5 bg-[#FF9900] hover:bg-[#FF9900]/90 text-[#0D0D0D] text-xs font-mono font-bold tracking-wider uppercase transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9900] rounded-[2px]"
             >
               Join Us
@@ -160,7 +160,7 @@ export function Navbar() {
                 <span>GitHub</span>
               </a>
               <Link
-                to="/contact"
+                to="/contact/"
                 onClick={() => setIsOpen(false)}
                 className="px-4 py-1.5 bg-[#FF9900] text-[#0D0D0D] text-xs font-mono font-bold uppercase tracking-wider"
               >

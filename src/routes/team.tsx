@@ -215,7 +215,7 @@ function TeamPage() {
           <h3 className="text-xl font-bold text-white font-display">
             Want to help run a workshop?
           </h3>
-          <Link className="action" to="/contact">
+          <Link className="action" to="/contact/">
             Contact us <ArrowRight size={18} />
           </Link>
         </div>

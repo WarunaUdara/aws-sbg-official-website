@@ -6,9 +6,9 @@ import { createSeoMeta } from "@/lib/seo";
 export const Route = createFileRoute("/contact")({
   head: () =>
     createSeoMeta({
-      title: "Join the group | AWS SBG USJ",
+      title: "Join or contact AWS Student Builder Group USJ",
       description:
-        "Follow the WhatsApp channel for updates or sign up for a workshop on Meetup.",
+        "Join AWS Student Builder Group USJ on Meetup, get WhatsApp updates or email the team about workshops and projects.",
       path: "/contact",
     }),
   component: ContactPage,

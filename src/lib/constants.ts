@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   university: "University of Sri Jayewardenepura",
   tagline: "Learn AWS together at USJ",
   description:
-    "Join a workshop or build your first cloud project with other USJ students.",
+    "Join AWS Student Builder Group at the University of Sri Jayewardenepura in Sri Lanka for hands-on workshops and cloud projects.",
   url: "https://aws-sbg-usj.pages.dev",
   ogImage: "https://aws-sbg-usj.pages.dev/og-image.webp",
   ogImageWidth: 1731,
@@ -57,7 +57,7 @@ export const HERO_CONFIG = {
   // Bottom Left Headline & Description
   headline: "Where Student Builders\nArchitect the Cloud",
   description:
-    "Join a workshop or build your first cloud project with other USJ students.",
+    "Join AWS Student Builder Group at the University of Sri Jayewardenepura in Sri Lanka for hands-on workshops and cloud projects.",
 
   // Bottom Right CTA Action Buttons
   primaryCta: {

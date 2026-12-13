@@ -222,7 +222,7 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
 
             {/* Secondary CTA (Explore Workshops) */}
             <Link
-              to="/events"
+              to="/events/"
               className="flex items-center gap-2 px-6 py-3.5 bg-[#0D0D0D]/80 hover:bg-white/10 border border-white/25 hover:border-white text-white text-sm font-mono font-semibold tracking-wider uppercase transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9900] active:scale-[0.96] rounded-none cursor-pointer backdrop-blur-sm"
             >
               <Calendar className="w-4 h-4 text-[#FF9900]" />

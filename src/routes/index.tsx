@@ -42,12 +42,13 @@ function HomePage() {
           <div>
             <h2 className="font-display text-4xl mb-5">Our group at USJ</h2>
             <p className="text-neutral-300 text-lg mb-6">
-              Students at the University of Sri Jayewardenepura run workshops
+              AWS Student Builder Group USJ is a student-led community at the
+              University of Sri Jayewardenepura in Sri Lanka. We run workshops
               and build cloud projects together. All faculties are welcome, even
               if you’ve never written code.
             </p>
             <div className="flex flex-wrap gap-6">
-              <Link className="underline underline-offset-4" to="/team">
+              <Link className="underline underline-offset-4" to="/team/">
                 Meet the team
               </Link>
               <a
@@ -59,7 +60,7 @@ function HomePage() {
             </div>
           </div>
         </Container>
-        <Container className="mt-10">
+        <Container id="faq" className="mt-10">
           <details className="border-t border-rule pt-5">
             <summary className="cursor-pointer text-lg">How do I join?</summary>
             <p className="mt-3 text-neutral-300">
@@ -79,7 +80,7 @@ function HomePage() {
               Can I lead a workshop?
             </summary>
             <p className="mt-3 text-neutral-300">
-              <Link className="underline" to="/contact">
+              <Link className="underline" to="/contact/">
                 Email the team
               </Link>{" "}
               with your topic and what students would build.
@@ -93,7 +94,7 @@ function HomePage() {
           <h2 className="font-display text-4xl sm:text-6xl mb-6">
             Build with us
           </h2>
-          <Link className="action" to="/contact">
+          <Link className="action" to="/contact/">
             Join the group <ArrowRight size={18} />
           </Link>
         </Container>

@@ -6,9 +6,9 @@ import { createSeoMeta } from "@/lib/seo";
 export const Route = createFileRoute("/projects")({
   head: () =>
     createSeoMeta({
-      title: "Student projects | AWS SBG USJ",
+      title: "Cloud project ideas | AWS Student Builder Group USJ",
       description:
-        "Looking for a first project? Try one of these ideas with a classmate.",
+        "Explore three AWS project ideas for students, from a campus guide to a weather station and an event check-in app.",
       path: "/projects",
     }),
   component: ProjectsPage,
@@ -43,7 +43,7 @@ function ProjectsPage() {
         </article>
       </div>
       <div className="mt-10 flex flex-wrap items-center gap-6">
-        <Link className="action" to="/contact">
+        <Link className="action" to="/contact/">
           Share your project →
         </Link>
         <a className="underline underline-offset-4" href={links.github}>

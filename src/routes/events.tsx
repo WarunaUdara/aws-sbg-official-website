@@ -6,8 +6,9 @@ import { createSeoMeta } from "@/lib/seo";
 export const Route = createFileRoute("/events")({
   head: () =>
     createSeoMeta({
-      title: "Workshops & events | AWS SBG USJ",
-      description: "Find dates, venues and registration details on Meetup.",
+      title: "AWS workshops and events | USJ",
+      description:
+        "Find AWS Student Builder Group USJ workshops, check dates and venues, and register on Meetup.",
       path: "/events",
     }),
   component: EventsPage,
@@ -31,7 +32,7 @@ function EventsPage() {
           <p>Get announcements when a workshop opens.</p>
         </a>
       </div>
-      <Link className="action mt-8" to="/contact">
+      <Link className="action mt-8" to="/contact/">
         Suggest a workshop →
       </Link>
     </Container>
