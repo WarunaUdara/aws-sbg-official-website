@@ -6,10 +6,10 @@ export const SITE_CONFIG = {
   description:
     "Join AWS Student Builder Group at the University of Sri Jayewardenepura in Sri Lanka for hands-on workshops and cloud projects.",
   url: "https://aws-sbg-usj.pages.dev",
-  ogImage: "https://aws-sbg-usj.pages.dev/og-image.webp",
-  ogImageWidth: 1731,
-  ogImageHeight: 909,
-  ogImageType: "image/webp",
+  ogImage: "https://aws-sbg-usj.pages.dev/usj-builders.png",
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageType: "image/png",
   ogImageAlt:
     "AWS Student Builder Group USJ | University of Sri Jayewardenepura",
   links: {
