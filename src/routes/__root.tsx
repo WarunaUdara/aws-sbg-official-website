@@ -63,7 +63,7 @@ function RootComponent() {
         />
       </head>
       <body
-        className="min-h-screen bg-[#0D0D0D] text-slate-100 flex flex-col font-sans selection:bg-[#FF9900]/30 selection:text-[#FF9900]"
+        className="min-h-screen bg-[#0D0D0D] text-slate-100 flex flex-col font-sans selection:bg-accent/30 selection:text-accent"
         suppressHydrationWarning
       >
         <a

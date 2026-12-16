@@ -16,7 +16,7 @@ export function ProjectCard({ project, className, bordered = true }: ProjectCard
     <Card
       className={cn(
         "flex flex-col h-full bg-[#0D0D0D] hover:bg-[#151515]/40 transition-colors duration-200 rounded-none group",
-        bordered ? "border border-white/10 hover:border-[#FF9900]/50" : "border-0",
+        bordered ? "border border-white/10 hover:border-accent/50" : "border-0",
         className
       )}
     >
@@ -26,13 +26,13 @@ export function ProjectCard({ project, className, bordered = true }: ProjectCard
             {project.category}
           </Badge>
           {project.stars && (
-            <div className="flex items-center gap-1 text-xs font-mono text-amber-400 font-medium bg-[#0D0D0D] px-2 py-0.5 border border-white/5">
-              <Star className="w-3.5 h-3.5 fill-amber-400" />
+            <div className="flex items-center gap-1 text-xs font-mono text-accent font-medium bg-[#0D0D0D] px-2 py-0.5 border border-white/5">
+              <Star className="w-3.5 h-3.5 fill-accent" />
               <span>{project.stars}</span>
             </div>
           )}
         </div>
-        <CardTitle className="text-xl font-display font-bold text-white group-hover:text-[#FF9900] transition-colors">
+        <CardTitle className="text-xl font-display font-bold text-white group-hover:text-accent transition-colors">
           {project.title}
         </CardTitle>
       </CardHeader>
@@ -45,13 +45,13 @@ export function ProjectCard({ project, className, bordered = true }: ProjectCard
         {/* AWS Services Stack */}
         <div>
           <p className="text-xs font-mono text-slate-300 mb-1.5 flex items-center gap-1">
-            <Code2 className="w-3.5 h-3.5 text-[#FF9900]" /> AWS Architecture
+            <Code2 className="w-3.5 h-3.5 text-accent" /> AWS Architecture
           </p>
           <div className="flex flex-wrap gap-1.5">
             {project.awsServices.map((service) => (
               <span
                 key={service}
-                className="text-xs font-mono bg-[#0D0D0D] text-[#FF9900] border border-white/10 px-2 py-0.5"
+                className="text-xs font-mono bg-[#0D0D0D] text-accent border border-white/10 px-2 py-0.5"
               >
                 {service}
               </span>
@@ -90,7 +90,7 @@ export function ProjectCard({ project, className, bordered = true }: ProjectCard
             href={project.demoUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 text-[#FF9900] hover:underline transition-colors"
+            className="inline-flex items-center gap-1 text-accent hover:underline transition-colors"
           >
             Live Demo <ExternalLink className="w-3.5 h-3.5" />
           </a>

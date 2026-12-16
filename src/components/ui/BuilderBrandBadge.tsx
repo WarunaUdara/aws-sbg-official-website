@@ -40,8 +40,8 @@ export function BuilderBrandBadge({
           "flex items-center justify-center shrink-0 border transition-transform",
           boxSizes[size],
           isOrange
-            ? "bg-[#FF9900] border-[#FF9900] text-[#0D0D0D]"
-            : "bg-[#151515] border-[#FF9900]/30 text-[#FF9900]"
+            ? "bg-accent border-accent text-[#0D0D0D]"
+            : "bg-[#151515] border-accent/30 text-accent"
         )}
       >
         <img

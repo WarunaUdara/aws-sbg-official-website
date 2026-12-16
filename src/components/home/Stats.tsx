@@ -27,7 +27,7 @@ export function Stats() {
                   i === 3 && "md:border-r-0 md:border-b-0"
                 )}
               >
-                <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FF9900] to-[#FFA41C] mb-2 tracking-tight font-display group-hover:scale-[1.02] transition-transform origin-left">
+                <div className="text-3xl sm:text-4xl lg:text-5xl font-black text-accent mb-2 tracking-tight font-display group-hover:scale-[1.02] transition-transform origin-left">
                   <CountUp
                     from={0}
                     to={numericValue}
@@ -38,7 +38,7 @@ export function Stats() {
                   <span>{suffix}</span>
                 </div>
                 <div className="text-xs sm:text-sm font-mono uppercase tracking-wider text-slate-200 font-medium flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 bg-[#FF9900] inline-block" />
+                  <span className="w-1.5 h-1.5 bg-accent inline-block" />
                   {stat.label}
                 </div>
               </div>

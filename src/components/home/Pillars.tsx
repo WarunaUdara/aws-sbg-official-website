@@ -48,8 +48,8 @@ export function Pillars() {
           squareSize={48}
           direction="diagonal"
           speed={0.4}
-          borderColor="rgba(255, 153, 0, 0.12)"
-          hoverFillColor="rgba(255, 153, 0, 0.28)"
+          borderColor="color-mix(in srgb, var(--color-accent) 12%, transparent)"
+          hoverFillColor="color-mix(in srgb, var(--color-accent) 28%, transparent)"
           hoverTrailAmount={5}
           vignetteColor="#0D0D0D"
         />
@@ -57,8 +57,8 @@ export function Pillars() {
 
       <Container size="lg" className="relative z-10 pointer-events-none">
         <div className="mb-14 pointer-events-auto max-w-2xl space-y-3">
-          <span className="text-xs font-mono font-semibold text-[#FF9900] tracking-wider uppercase flex items-center gap-2">
-            <span className="w-2 h-2 bg-[#FF9900]" /> Why Join AWS SBG USJ
+          <span className="text-xs font-mono font-semibold text-accent tracking-wider uppercase flex items-center gap-2">
+            <span className="w-2 h-2 bg-accent" /> Why Join AWS SBG USJ
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight font-display text-balance">
             Why Join AWS Student Builder Group?
@@ -91,7 +91,7 @@ export function Pillars() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-6 pb-3 border-b border-white/10">
-                    <span className="text-xs font-mono text-[#FF9900] font-bold">
+                    <span className="text-xs font-mono text-accent font-bold">
                       {pillar.number}
                     </span>
                     <span className="text-xs font-mono tracking-wider text-slate-200 bg-[#0D0D0D] px-2 py-0.5 border border-white/15">
@@ -99,11 +99,11 @@ export function Pillars() {
                     </span>
                   </div>
 
-                  <div className="p-3 w-fit bg-[#0D0D0D] border border-white/10 group-hover:border-[#FF9900]/40 text-[#FF9900] mb-4 group-hover:scale-105 transition-transform transition-colors">
+                  <div className="p-3 w-fit bg-[#0D0D0D] border border-white/10 group-hover:border-accent/40 text-accent mb-4 group-hover:scale-105 transition-transform transition-colors">
                     <Icon className="w-5 h-5" />
                   </div>
 
-                  <h3 className="text-lg font-bold text-white mb-2 font-display group-hover:text-[#FF9900] transition-colors">
+                  <h3 className="text-lg font-bold text-white mb-2 font-display group-hover:text-accent transition-colors">
                     {pillar.title}
                   </h3>
                   <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed font-sans">

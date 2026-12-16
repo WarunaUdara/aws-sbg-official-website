@@ -134,7 +134,7 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
       <div className="absolute top-6 right-4 sm:top-8 sm:right-8 z-30 flex items-center gap-2">
         <button
           onClick={togglePlayback}
-          className="flex items-center gap-2 px-3.5 py-2 bg-[#0D0D0D]/85 hover:bg-[#151515] border border-white/20 hover:border-[#FF9900]/60 text-xs font-mono text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9900] backdrop-blur-md cursor-pointer rounded-[2px] select-none"
+          className="flex items-center gap-2 px-3.5 py-2 bg-[#0D0D0D]/85 hover:bg-[#151515] border border-white/20 hover:border-accent/60 text-xs font-mono text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent backdrop-blur-md cursor-pointer rounded-[2px] select-none"
           aria-label={
             isPaused ? "Play background video" : "Pause background video"
           }
@@ -151,7 +151,7 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
         </button>
         <button
           onClick={toggleSound}
-          className="flex items-center gap-2 px-3.5 py-2 bg-[#0D0D0D]/85 hover:bg-[#151515] border border-white/20 hover:border-[#FF9900]/60 text-xs font-mono text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9900] backdrop-blur-md cursor-pointer rounded-[2px] group select-none"
+          className="flex items-center gap-2 px-3.5 py-2 bg-[#0D0D0D]/85 hover:bg-[#151515] border border-white/20 hover:border-accent/60 text-xs font-mono text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent backdrop-blur-md cursor-pointer rounded-[2px] group select-none"
           aria-label={isMuted ? "Enable sound" : "Mute sound"}
           title={isMuted ? "Click to enable sound" : "Click to mute sound"}
         >
@@ -164,7 +164,7 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
             </>
           ) : (
             <>
-              <Volume2 className="w-4 h-4 text-[#FF9900] " />
+              <Volume2 className="w-4 h-4 text-accent " />
               <span className="text-white font-bold">Sound: ON</span>
               <span className="w-1.5 h-1.5 bg-accent inline-block ml-0.5" />
             </>
@@ -254,7 +254,7 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
               href={SITE_CONFIG.links.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 px-6 py-3.5 bg-[#FF9900] hover:bg-[#FF9900]/90 text-[#0D0D0D] text-sm font-mono font-bold tracking-wider uppercase transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9900] active:scale-[0.96] rounded-[2px] cursor-pointer"
+              className="flex items-center gap-2 px-6 py-3.5 bg-accent hover:bg-accent/90 text-[#0D0D0D] text-sm font-mono font-bold tracking-wider uppercase transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.96] rounded-[2px] cursor-pointer"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#0D0D0D]" />
               <span>Follow on WhatsApp</span>
@@ -263,9 +263,9 @@ export function Hero({ videoUrl = HERO_CONFIG.videoUrl }: HeroProps) {
             {/* Secondary CTA (Explore Workshops) */}
             <Link
               to="/events/"
-              className="flex items-center gap-2 px-6 py-3.5 bg-[#0D0D0D]/80 hover:bg-white/10 border border-white/25 hover:border-white text-white text-sm font-mono font-semibold tracking-wider uppercase transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9900] active:scale-[0.96] rounded-none cursor-pointer backdrop-blur-sm"
+              className="flex items-center gap-2 px-6 py-3.5 bg-[#0D0D0D]/80 hover:bg-white/10 border border-white/25 hover:border-white text-white text-sm font-mono font-semibold tracking-wider uppercase transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.96] rounded-none cursor-pointer backdrop-blur-sm"
             >
-              <Calendar className="w-4 h-4 text-[#FF9900]" />
+              <Calendar className="w-4 h-4 text-accent" />
               <span>View Workshops</span>
             </Link>
           </div>

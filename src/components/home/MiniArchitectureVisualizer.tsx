@@ -41,9 +41,9 @@ const PATTERNS: MiniPatternConfig[] = [
       { id: "output", x: 320, y: 58, label: "DynamoDB", icon: <Database className="w-3.5 h-3.5" />, status: "active" },
     ],
     connections: [
-      { from: "input", to: "process1", animated: true, pulseColor: "#FF9900" },
+      { from: "input", to: "process1", animated: true, pulseColor: "var(--color-accent)" },
       { from: "input", to: "process2", animated: true, pulseColor: "#00A4E4" },
-      { from: "process1", to: "merge", animated: true, pulseColor: "#FF9900" },
+      { from: "process1", to: "merge", animated: true, pulseColor: "var(--color-accent)" },
       { from: "process2", to: "merge", animated: true, pulseColor: "#00A4E4" },
       { from: "merge", to: "output", animated: true, pulseColor: "#10B981" },
     ],
@@ -58,9 +58,9 @@ const PATTERNS: MiniPatternConfig[] = [
       { id: "end", x: 315, y: 58, label: "Aurora DB", icon: <Database className="w-3.5 h-3.5" />, status: "active" },
     ],
     connections: [
-      { from: "start", to: "process", animated: true, pulseColor: "#FF9900" },
+      { from: "start", to: "process", animated: true, pulseColor: "var(--color-accent)" },
       { from: "start", to: "validate", animated: true, pulseColor: "#00A4E4" },
-      { from: "process", to: "end", animated: true, pulseColor: "#FF9900" },
+      { from: "process", to: "end", animated: true, pulseColor: "var(--color-accent)" },
       { from: "validate", to: "end", animated: true, pulseColor: "#10B981" },
     ],
   },
@@ -75,7 +75,7 @@ const PATTERNS: MiniPatternConfig[] = [
       { id: "db", x: 322, y: 58, label: "Multi-AZ DB", icon: <Database className="w-3.5 h-3.5" />, status: "active" },
     ],
     connections: [
-      { from: "user", to: "lb", animated: true, pulseColor: "#FF9900" },
+      { from: "user", to: "lb", animated: true, pulseColor: "var(--color-accent)" },
       { from: "lb", to: "api1", animated: true, pulseColor: "#00A4E4" },
       { from: "lb", to: "api2", animated: true, pulseColor: "#00A4E4" },
       { from: "api1", to: "db", animated: true, pulseColor: "#10B981" },
@@ -91,7 +91,7 @@ const PATTERNS: MiniPatternConfig[] = [
       { id: "storage", x: 305, y: 58, label: "Persistent S3", icon: <Database className="w-3.5 h-3.5" />, status: "active" },
     ],
     connections: [
-      { from: "cpu", to: "ram", bidirectional: true, animated: true, pulseColor: "#FF9900" },
+      { from: "cpu", to: "ram", bidirectional: true, animated: true, pulseColor: "var(--color-accent)" },
       { from: "ram", to: "storage", bidirectional: true, animated: true, pulseColor: "#00A4E4" },
     ],
   },
@@ -105,7 +105,7 @@ const PATTERNS: MiniPatternConfig[] = [
       { id: "server3", x: 305, y: 88, label: "Subnet 1C", icon: <Server className="w-3.5 h-3.5" />, status: "active" },
     ],
     connections: [
-      { from: "router", to: "server1", animated: true, pulseColor: "#FF9900" },
+      { from: "router", to: "server1", animated: true, pulseColor: "var(--color-accent)" },
       { from: "router", to: "server2", animated: true, pulseColor: "#00A4E4" },
       { from: "router", to: "server3", animated: true, pulseColor: "#10B981" },
     ],
@@ -155,8 +155,8 @@ export function MiniArchitectureVisualizer() {
       {/* Top Micro-Bar: Current Topology Name + Pagination Indicators */}
       <div className="flex items-center justify-between px-0.5 text-[10px] font-mono leading-none pb-1.5 border-b border-white/5">
         <div className="flex items-center gap-1.5 font-semibold text-slate-300">
-          <span className="w-1.5 h-1.5 bg-[#FF9900] animate-pulse" />
-          <span className="text-[#FF9900] tracking-wide">{currentPattern.tabLabel}</span>
+          <span className="w-1.5 h-1.5 bg-accent animate-pulse" />
+          <span className="text-accent tracking-wide">{currentPattern.tabLabel}</span>
         </div>
 
         {/* 5-step interactive pagination dashes */}
@@ -175,7 +175,7 @@ export function MiniArchitectureVisualizer() {
                 className={cn(
                   "h-1 transition-[width,background-color] duration-300 rounded-none cursor-pointer",
                   isActive
-                    ? "bg-[#FF9900] w-3.5"
+                    ? "bg-accent w-3.5"
                     : "bg-white/20 hover:bg-white/40 w-1.5"
                 )}
                 aria-label={`Switch to ${p.tabLabel} topology`}

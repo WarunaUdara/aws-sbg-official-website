@@ -36,7 +36,7 @@ export function BuilderRewardsSection() {
       <Container size="lg" className="relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-8">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#FF9900]">
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent">
               <Gift className="w-3.5 h-3.5" />
               <span>Member Perks</span>
             </div>
@@ -53,7 +53,7 @@ export function BuilderRewardsSection() {
               href={SITE_CONFIG.links.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="px-5 py-3 bg-[#FF9900] hover:bg-[#FF9900]/90 text-[#0D0D0D] font-mono text-xs font-bold tracking-wider uppercase transition-colors inline-flex items-center gap-2 rounded-none"
+              className="px-5 py-3 bg-accent hover:bg-accent/90 text-[#0D0D0D] font-mono text-xs font-bold tracking-wider uppercase transition-colors inline-flex items-center gap-2 rounded-none"
             >
               <span>Join WhatsApp Channel</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -84,10 +84,10 @@ export function BuilderRewardsSection() {
               >
                 <div>
                   <div className="flex items-center justify-between pb-3 mb-5 border-b border-white/10">
-                    <span className="text-[11px] font-mono font-bold text-[#FF9900] tracking-wider uppercase">
+                    <span className="text-[11px] font-mono font-bold text-accent tracking-wider uppercase">
                       {reward.tag}
                     </span>
-                    <div className="p-2 bg-[#0D0D0D] border border-white/10 text-[#FF9900] group-hover:border-[#FF9900] transition-colors">
+                    <div className="p-2 bg-[#0D0D0D] border border-white/10 text-accent group-hover:border-accent transition-colors">
                       <Icon className="w-4 h-4" />
                     </div>
                   </div>
