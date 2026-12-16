@@ -98,7 +98,7 @@ export function CircuitBoard({
   // Compute theme-aware colors matching AWS SBG Theme
   const computedGridColor = gridColor || (isDark ? "rgba(255, 255, 255, 0.07)" : "rgba(64, 64, 64, 0.12)")
   const computedTraceColor = traceColor || (isDark ? "rgba(255, 255, 255, 0.15)" : "rgba(64, 64, 64, 0.35)")
-  const computedPulseColor = pulseColor || (isDark ? "#FF9900" : "#D97706")
+  const computedPulseColor = pulseColor || (isDark ? "var(--color-accent)" : "#D97706")
   const computedNodeColor = nodeColor || (isDark ? "rgba(255, 255, 255, 0.4)" : "rgba(64, 64, 64, 0.6)")
 
   const nodeMap = React.useMemo(() => {
@@ -166,7 +166,7 @@ export function CircuitBoard({
     if (isDark) {
       switch (status) {
         case "active":
-          return "#FF9900" // AWS Builder Orange
+          return "var(--color-accent)" // AWS Builder Orange
         case "processing":
           return "#00A4E4" // AWS Cyan / Sky
         case "error":
@@ -518,7 +518,7 @@ export function CircuitNode({
   }
 
   const statusColors = {
-    active: "#FF9900",
+    active: "var(--color-accent)",
     inactive: "rgba(255, 255, 255, 0.2)",
     processing: "#00A4E4",
     error: "#EF4444",
@@ -591,7 +591,7 @@ export function CircuitTrace({
   pulseSpeed = 2,
 }: CircuitTraceProps) {
   const computedColor = color || "rgba(255, 255, 255, 0.15)"
-  const computedPulseColor = pulseColor || "#FF9900"
+  const computedPulseColor = pulseColor || "var(--color-accent)"
   const pathLength = 500
 
   return (

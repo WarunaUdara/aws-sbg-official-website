@@ -15,7 +15,7 @@ export function Badge({
   
   const variants = {
     default: "bg-slate-800 text-slate-200 border border-slate-700",
-    aws: "bg-[#FF9900]/15 text-[#FF9900] border border-[#FF9900]/30",
+    aws: "bg-accent/15 text-accent border border-accent/30",
     success: "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
     outline: "border border-slate-600 text-slate-300",
     secondary: "bg-slate-700/50 text-slate-300 border border-slate-600/50",

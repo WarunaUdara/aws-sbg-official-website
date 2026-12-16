@@ -52,7 +52,7 @@ export function ProgramSection() {
             Community
           </span>
           <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-          <span className="text-[#FF9900] font-semibold shrink-0">
+          <span className="text-accent font-semibold shrink-0">
             AWS Student Builder Groups
           </span>
         </div>
@@ -105,7 +105,7 @@ export function ProgramSection() {
                   <img
                     src="/icons/sbg-icon-and-name.png"
                     alt="AWS Student Builder Groups"
-                    className="w-52 h-52 object-contain drop-shadow-[0_0_28px_rgba(255,153,0,0.35)]"
+                    className="w-52 h-52 object-contain drop-shadow-[0_0_28px_color-mix(in_srgb,var(--color-accent)_35%,transparent)]"
                   />
                 </div>
               </div>
@@ -126,19 +126,19 @@ export function ProgramSection() {
 
             <div className="space-y-3.5 pt-2">
               <div className="flex items-start gap-3 text-sm sm:text-base text-slate-200">
-                <span className="w-1.5 h-1.5 bg-[#FF9900] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 bg-accent mt-2 shrink-0" />
                 <div>
                   <strong className="text-white font-medium">Hands-on Cloud Labs:</strong> Build production systems with Serverless, Bedrock GenAI, and AWS CDK.
                 </div>
               </div>
               <div className="flex items-start gap-3 text-sm sm:text-base text-slate-200">
-                <span className="w-1.5 h-1.5 bg-[#FF9900] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 bg-accent mt-2 shrink-0" />
                 <div>
                   <strong className="text-white font-medium">Certification Guidance:</strong> Study cohorts and subsidized exam vouchers for official AWS certifications.
                 </div>
               </div>
               <div className="flex items-start gap-3 text-sm sm:text-base text-slate-200">
-                <span className="w-1.5 h-1.5 bg-[#FF9900] mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 bg-accent mt-2 shrink-0" />
                 <div>
                   <strong className="text-white font-medium">Industry Mentorship:</strong> Connect directly with AWS Community Heroes, Solutions Architects, and student peers.
                 </div>
@@ -162,13 +162,13 @@ export function ProgramSection() {
                       className="w-full py-4 flex items-center justify-between text-left gap-4 cursor-pointer group"
                     >
                       <span className={`text-base sm:text-lg font-semibold transition-colors ${
-                        isOpen ? "text-[#FF9900]" : "text-white group-hover:text-slate-200"
+                        isOpen ? "text-accent" : "text-white group-hover:text-slate-200"
                       }`}>
                         {faq.question}
                       </span>
                       <div className="w-7 h-7 shrink-0 border border-white/20 bg-white/5 flex items-center justify-center text-slate-300 group-hover:text-white">
                         {isOpen ? (
-                          <Minus className="w-3.5 h-3.5 text-[#FF9900]" />
+                          <Minus className="w-3.5 h-3.5 text-accent" />
                         ) : (
                           <Plus className="w-3.5 h-3.5" />
                         )}

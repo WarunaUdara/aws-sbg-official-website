@@ -20,7 +20,7 @@ export function EventCard({ event, className, bordered = true }: EventCardProps)
     <Card
       className={cn(
         "flex flex-col h-full bg-[#0D0D0D] hover:bg-[#151515]/40 transition-colors duration-200 rounded-none group",
-        bordered ? "border border-white/10 hover:border-[#FF9900]/50" : "border-0",
+        bordered ? "border border-white/10 hover:border-accent/50" : "border-0",
         className
       )}
     >
@@ -36,18 +36,18 @@ export function EventCard({ event, className, bordered = true }: EventCardProps)
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 text-slate-300">
-                <MapPin className="w-3.5 h-3.5 text-[#FF9900]" /> IN-PERSON
+                <MapPin className="w-3.5 h-3.5 text-accent" /> IN-PERSON
               </span>
             )}
           </div>
         </div>
 
-        <CardTitle className="text-xl font-display font-bold line-clamp-2 text-white group-hover:text-[#FF9900] transition-colors">
+        <CardTitle className="text-xl font-display font-bold line-clamp-2 text-white group-hover:text-accent transition-colors">
           {event.title}
         </CardTitle>
 
         <div className="flex flex-wrap items-center gap-y-1 gap-x-4 text-xs font-mono text-slate-300 pt-2 border-b border-white/5 pb-2">
-          <span className="inline-flex items-center gap-1 text-[#FF9900]">
+          <span className="inline-flex items-center gap-1 text-accent">
             <Calendar className="w-3.5 h-3.5" />
             {formatDate(event.date)}
           </span>

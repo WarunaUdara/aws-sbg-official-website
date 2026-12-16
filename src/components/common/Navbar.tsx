@@ -37,8 +37,8 @@ export function Navbar() {
                   key={link.href}
                   to={link.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`rounded-[2px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF9900] hover:text-white ${
-                    isActive ? "text-[#FF9900] font-semibold" : "text-slate-200"
+                  className={`rounded-[2px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent hover:text-white ${
+                    isActive ? "text-accent font-semibold" : "text-slate-200"
                   }`}
                 >
                   {link.label}
@@ -54,7 +54,7 @@ export function Navbar() {
               href={SITE_CONFIG.links.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 border border-white/15 hover:border-white/30 bg-[#151515]/60 hover:bg-[#151515] text-xs font-mono text-slate-200 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9900] rounded-[2px]"
+              className="flex items-center gap-1.5 px-3 py-1.5 border border-white/15 hover:border-white/30 bg-[#151515]/60 hover:bg-[#151515] text-xs font-mono text-slate-200 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[2px]"
               title="Join our WhatsApp Channel"
             >
               <WhatsAppIcon className="w-3.5 h-3.5 " />
@@ -66,7 +66,7 @@ export function Navbar() {
               href={SITE_CONFIG.links.meetup}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 border border-white/15 hover:border-white/30 bg-[#151515]/60 hover:bg-[#151515] text-xs font-mono text-slate-200 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9900] rounded-[2px]"
+              className="flex items-center gap-1.5 px-3 py-1.5 border border-white/15 hover:border-white/30 bg-[#151515]/60 hover:bg-[#151515] text-xs font-mono text-slate-200 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[2px]"
               title="RSVP on Meetup"
             >
               <MeetupIcon alt="" className="w-3.5 h-3.5" />
@@ -78,7 +78,7 @@ export function Navbar() {
               href={SITE_CONFIG.links.github}
               target="_blank"
               rel="noreferrer"
-              className="p-2 border border-white/15 hover:border-white text-slate-200 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9900] bg-[#0D0D0D] rounded-[2px]"
+              className="p-2 border border-white/15 hover:border-white text-slate-200 hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent bg-[#0D0D0D] rounded-[2px]"
               aria-label="GitHub Repository"
               title="GitHub Repository"
             >
@@ -88,7 +88,7 @@ export function Navbar() {
             {/* Join Us CTA */}
             <Link
               to="/contact/"
-              className="px-4 py-1.5 bg-[#FF9900] hover:bg-[#FF9900]/90 text-[#0D0D0D] text-xs font-mono font-bold tracking-wider uppercase transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9900] rounded-[2px]"
+              className="px-4 py-1.5 bg-accent hover:bg-accent/90 text-[#0D0D0D] text-xs font-mono font-bold tracking-wider uppercase transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[2px]"
             >
               Join Us
             </Link>
@@ -98,7 +98,7 @@ export function Navbar() {
           <button
             ref={toggle}
             onClick={() => setIsOpen(!isOpen)}
-            className="xl:hidden p-2 text-slate-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9900]"
+            className="xl:hidden p-2 text-slate-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             aria-label="Toggle Navigation Menu"
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
@@ -124,7 +124,7 @@ export function Navbar() {
                   to={link.href}
                   onClick={() => setIsOpen(false)}
                   aria-current={currentPath === link.href ? "page" : undefined}
-                  className="px-3 py-2 text-sm sm:text-base text-slate-200 hover:text-white hover:bg-white/5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9900]"
+                  className="px-3 py-2 text-sm sm:text-base text-slate-200 hover:text-white hover:bg-white/5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {link.label}
                 </Link>
@@ -162,7 +162,7 @@ export function Navbar() {
               <Link
                 to="/contact/"
                 onClick={() => setIsOpen(false)}
-                className="px-4 py-1.5 bg-[#FF9900] text-[#0D0D0D] text-xs font-mono font-bold uppercase tracking-wider"
+                className="px-4 py-1.5 bg-accent text-[#0D0D0D] text-xs font-mono font-bold uppercase tracking-wider"
               >
                 Join Us
               </Link>
